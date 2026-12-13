@@ -21,7 +21,7 @@ Consequência prática: **não escreva JavaScript no fragmento** e não esconda 
 | Referências de fonte | Clique em `a.ref` abre um cartão com a fonte; Esc fecha; sem script, o link leva à lista | `href="#fN"` existente |
 | Versículos clicáveis | Link para `#v-rm-8-4` abre o texto bíblico recolhido e destaca o verso | Usar os `id` que `bible_lookup.py` gera |
 | Dicas em gráficos | Elementos com `data-dica` mostram o valor ao passar o mouse, focar ou tocar | `tabindex="0"` e `aria-label` em cada marca |
-| Impressão | Botão "Imprimir"; a folha de estilos (A4, margens de 16–19 mm, páginas numeradas) abre todas as camadas, remove a navegação, põe as notas de termos entre parênteses, prende títulos ao que anunciam e mostra os endereços das fontes. `scripts/export_pdf.mjs` gera o mesmo PDF sem abrir o navegador | Nada |
+| Impressão | Botão "Imprimir"; a folha de estilos (A4, margens de 16–19 mm, páginas numeradas) abre todas as camadas, remove a navegação, põe as notas de termos entre parênteses, prende títulos ao que anunciam e mostra os endereços das fontes. | Nada |
 | Movimento | Um único movimento automático: os marcos da imagem de abertura surgem em sequência. Com `prefers-reduced-motion`, nem isso nem a rolagem suave | Classe `marco` nos marcos da abertura |
 
 ## 3. Teclado

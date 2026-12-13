@@ -24,7 +24,6 @@ Execute o fluxo inteiro sem pedir confirmações. Pergunte ao usuário somente s
 | `scripts/build_study.py` | Monta o HTML final a partir de um fragmento de conteúdo e embute a fonte (`assets/fontes.css`) |
 | `scripts/validate_study.py` | Reprova lacunas, citações sem fonte, links quebrados, registro incoerente |
 | `scripts/check_render.mjs` | Abre o estudo em navegador (celular e desktop), testa interações e captura telas |
-| `scripts/export_pdf.mjs` | Gera o PDF (A4) do estudo quando o usuário pedir versão para imprimir |
 | `examples/example-study.html` | Estudo completo de Romanos 8:1-17 — referência de qualidade |
 | `examples/example-study.conteudo.html` | O fragmento que gerou o exemplo — referência de marcação |
 | `examples/example-study.evidencias.json` | Registro de evidências do exemplo |
@@ -111,7 +110,7 @@ Entregue o arquivo `estudo.html` (com um nome descritivo, por exemplo `romanos-8
 - as fontes efetivamente consultadas;
 - **limitações reais**: o que não foi possível verificar, o que foi omitido, se a inspeção visual ficou pendente.
 
-Se o usuário pedir PDF ou versão para imprimir, gere com `node scripts/export_pdf.mjs estudo.html` (camadas abertas, páginas numeradas, endereços das fontes por extenso) e folheie o resultado antes de entregar; sem Playwright, oriente o botão "Imprimir" do próprio estudo → "Salvar como PDF".
+Se o usuário pedir PDF ou versão para imprimir, oriente o botão "Imprimir" do próprio estudo → "Salvar como PDF": a folha de impressão abre as camadas, numera as páginas e escreve os endereços das fontes por extenso.
 
 Não cole o HTML na conversa. Não publique o estudo em serviço externo sem pedido explícito.
 

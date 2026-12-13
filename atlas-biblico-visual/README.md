@@ -87,7 +87,6 @@ atlas-biblico-visual/
 │   ├── build_study.py               monta o HTML final
 │   ├── validate_study.py            validação estrutural e de fontes
 │   ├── check_render.mjs             inspeção em navegador (celular e desktop)
-│   ├── export_pdf.mjs               PDF A4 do estudo (opcional)
 │   └── convert_blivre.py            manutenção: reconstrói o arquivo da Bíblia
 ├── assets/
 │   ├── biblia-livre.json.gz         Bíblia Livre (66 livros)
