@@ -37,7 +37,7 @@ Variáveis já definidas no template:
 | Papel | `--papel` | #FBF7EC | Fundo de quadros e cartões |
 | Areia | `--areia`, `--areia-2` | #E6D9BD, #D6C49C | Terreno, superfícies, faixas |
 | Linha | `--linha` | #CBBD9C | Fios, bordas |
-| Terracota | `--terracota`, `--terracota-escura` | #B5573A, #8F3F26 | Destaque principal, percurso, marcadores |
+| Terracota | `--terracota`, `--terracota-escura` | #B25538, #8F3F26 | Destaque principal, percurso, marcadores; como cor de texto sobre marfim use a escura |
 | Dourado envelhecido | `--dourado`, `--dourado-escuro` | #B08A3E, #765818 | Luz, glória, realce secundário |
 | Verde-petróleo | `--petroleo`, `--petroleo-escuro`, `--petroleo-claro` | #1F5C5B, #154443, #CFE0DC | Vida, Espírito, água; links |
 | Grafite | `--grafite`, `--grafite-2`, `--grafite-3` | #2A2A2D, #55524C, #7A766C | Texto, sombra, elementos neutros |

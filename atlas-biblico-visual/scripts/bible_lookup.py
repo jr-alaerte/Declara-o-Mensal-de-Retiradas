@@ -299,7 +299,7 @@ def main() -> None:
         if a.format == "html":
             pid = _norm(p["livro"])
             print(f'<details class="escritura">')
-            print(f'  <summary>Ler o texto · {html.escape(p["referencia"])} <span class="sigla">{meta["sigla"]}</span></summary>')
+            print(f'  <summary>Ler {html.escape(p["referencia"])} <span class="sigla">{meta["sigla"]}</span></summary>')
             if p["titulo_salmo"]:
                 print(f'  <p class="salmo-titulo">{html.escape(p["titulo_salmo"])}</p>')
             print('  <ol class="versos">')
