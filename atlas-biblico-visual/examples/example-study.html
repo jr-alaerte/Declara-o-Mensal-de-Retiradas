@@ -233,7 +233,7 @@ a.ref{font:700 .68rem/1 var(--f-ui);text-decoration:none;display:inline-grid;pla
   border-radius:999px;border:1px solid var(--petroleo);color:var(--petroleo);vertical-align:.3em;margin:0 .12em}
 a.ref:hover,a.ref[aria-expanded="true"]{background:var(--petroleo);color:var(--papel)}
 .ref-pop{position:absolute;z-index:50;width:min(24rem,calc(100vw - 1.5rem));background:var(--grafite);color:var(--papel);
-  padding:1rem 1.1rem;border-radius:10px;font:400 .86rem/1.5 var(--f-ui);box-shadow:0 12px 32px rgba(42,42,45,.3)}
+  padding:1rem 2.6rem 1rem 1.1rem;border-radius:10px;font:400 .86rem/1.5 var(--f-ui);box-shadow:0 12px 32px rgba(42,42,45,.3)}
 .ref-pop a{color:#F1D9A0}
 .ref-pop .fonte-classe{background:rgba(255,255,255,.14);color:var(--papel)}
 .ref-pop .fechar{position:absolute;right:.4rem;top:.3rem;background:none;border:0;color:var(--papel);font-size:1.2rem;min-width:2.2rem;min-height:2.2rem}
@@ -1259,7 +1259,7 @@ html.js .hero .marco{animation:atlas-marco .6s ease both;animation-delay:calc(.3
       fecharPop();fecharTermos();
       pop=d.createElement('div');pop.className='ref-pop';pop.setAttribute('role','dialog');pop.setAttribute('aria-label','Fonte');
       pop.innerHTML='<button class="fechar" type="button" aria-label="Fechar">×</button><div>'+alvo.innerHTML+'</div>'+
-        '<p style="margin:.7rem 0 0"><a href="#'+alvo.id+'" class="ir-fonte">Ver na lista de fontes ↓</a></p>';
+        '<p style="margin:.7rem 0 0"><a href="#'+alvo.id+'" class="ir-fonte">Ver na lista de fontes</a></p>';
       d.body.appendChild(pop);dono=a;a.setAttribute('aria-expanded','true');
       var r=a.getBoundingClientRect(),w=pop.offsetWidth,x=Math.max(12,Math.min(r.left+window.scrollX-20,window.scrollX+h.clientWidth-w-12));
       pop.style.left=x+'px';pop.style.top=(r.bottom+window.scrollY+8)+'px';

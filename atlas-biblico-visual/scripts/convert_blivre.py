@@ -49,8 +49,9 @@ for f in src.glob('*.txt'):
                     elif t == 'ref':
                         if cur: refs.setdefault(cur, []).append(' '.join(txt.split()))
                     elif t in ('added','key'):
-                        # texto corrido: mantém as palavras
-                        if stack: stack[-1][1].append(txt)
+                        # texto corrido: mantém as palavras; numa nota, o lema (\key) vem seguido de ": "
+                        if stack and t == 'key' and stack[-1][0] == 'fn': stack[-1][1].append(' '.join(txt.split()) + ': ')
+                        elif stack: stack[-1][1].append(txt)
                         elif cur is not None: verses[cur] += txt
                 continue
             stack.append((tag, []))

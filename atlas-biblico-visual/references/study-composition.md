@@ -52,7 +52,7 @@ Não resolva por decreto o que a tradição trata como mistério; diga que é mi
 
 **Profecia e apocalíptica.** Contexto histórico primeiro; explique as imagens pelo Antigo Testamento; separe o que é claro do que é disputado. Divergências escatológicas: apresente as posições com sobriedade; não imponha esquema.
 
-**Documento do usuário** (PDF, sermão, apostila). O estudo visualiza o documento: sua tese, estrutura e argumentos, com o texto bíblico que ele usa. A seção de autores só existe se o documento citar autores — e as citações dele são "segundo o material", a menos que conferidas. Uma seção curta, "Observações do estudo", pode acrescentar conferências e ressalvas, sempre separadas do conteúdo do documento. Veja `source-verification.md`, seção 6.
+**Documento do usuário** (PDF, sermão, apostila). O estudo visualiza o documento: sua tese, estrutura e argumentos, com o texto bíblico que ele usa. A seção de autores apresenta os autores que o documento cita e que você conseguiu conferir; as citações não conferidas são "segundo o material". Se o documento não cita ninguém conferível, você pode trazer 1 a 3 autores verificados, dizendo no texto que foram acrescentados pelo estudo; se nada acrescentar ao documento, omita a seção. Uma seção curta, "Observações do estudo", pode acrescentar conferências e ressalvas, sempre separadas do conteúdo do documento. Veja `source-verification.md`, seção 6.
 
 ## 4. Redação
 

@@ -136,7 +136,7 @@ O script cria os botões a partir de `data-rotulo`. Sem JavaScript, todos os ite
 </article>
 ```
 
-Etiquetas: `tipo-literal`, `tipo-parafrase`, `tipo-secundaria`, `tipo-sintese`, `tipo-fornecido`.
+Etiquetas: `tipo-literal` ("citação literal"), `tipo-parafrase` ("paráfrase"), `tipo-secundaria` ("via fonte secundária"), `tipo-sintese` ("síntese do estudo"), `tipo-fornecido` ("material fornecido") e `tipo-pesquisa` ("pesquisa do estudo": o que o estudo conferiu e acrescentou a um material fornecido). Camadas de aprofundamento usam `<details class="aprofundar">` com `<summary>Aprofundar: assunto</summary>` e o conteúdo em `<div class="dentro">`.
 
 **Conexões**: use um diagrama explorável e, em cada item, `<p class="rotulo-item con-citacao|con-alusao|con-paralelo">Tipo, com qual verso</p>`. Legenda de linhas: `<ul class="legenda">` com pequenos SVG `aria-hidden`.
 

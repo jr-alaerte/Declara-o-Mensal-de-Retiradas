@@ -97,7 +97,7 @@ python scripts/validate_study.py estudo.html --evidencias estudo.evidencias.json
 node scripts/check_render.mjs estudo.html --out capturas/
 ```
 
-- O validador precisa terminar em **APROVADO**. Corrija os erros; leia os avisos e decida.
+- O validador precisa terminar em **APROVADO**. Corrija os erros; leia os avisos e decida. **APROVADO não prova a pesquisa:** o validador confere a coerência entre estudo e registro, não se o `trecho_fonte` existe de fato na fonte. Só registre o que você leu.
 - `check_render.mjs` exige Node com Playwright. Se sair com "PENDENTE", a inspeção visual não foi feita: diga isso na entrega, em vez de afirmar que o estudo foi testado.
 - **Abra as capturas e olhe.** A máquina mede transbordo e tamanho de letra; não julga se a ilustração comunica. Procure: texto ilegível no celular, sobreposição, figura que não explica nada, tela que parece painel administrativo.
 - Releia o estudo como leitor: cada afirmação atribuída tem rótulo e fonte? Algo soa mais seguro do que a pesquisa permite? As divergências estão descritas de um modo que cada lado reconheceria?

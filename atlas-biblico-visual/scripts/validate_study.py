@@ -24,7 +24,7 @@ from pathlib import Path
 
 VAZIOS = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 CLASSES_FONTE = {"biblia", "primaria", "secundaria", "academica", "fornecida", "dados"}
-TIPOS = {"literal", "parafrase", "sintese", "secundaria"}
+TIPOS = {"literal", "parafrase", "sintese", "secundaria", "fornecido"}
 # Traduções com direitos reservados: reproduzir trechos longos exige autorização.
 PROTEGIDAS = {"NVI", "ARA", "NAA", "NVT", "NTLH", "ACF", "ARC", "A21", "KJA", "BJ", "NBV", "TEB", "ESV", "NIV", "NASB", "CSB", "NLT"}
 
@@ -295,7 +295,7 @@ def validar(caminho, evidencias=None):
         if w > 110:
             A("A04", f'parágrafo com {w} palavras na leitura principal: divida ou mova parte para "Aprofundar". Início: "{p.texto().strip()[:60]}…"')
     if principal > 2600:
-        A("A04", f"leitura principal com {principal} palavras. Para um capítulo ou perícope, acima de ~2.200 costuma indicar que falta mover conteúdo para as camadas.")
+        A("A04", f"leitura principal com {principal} palavras. Para um capítulo ou perícope, acima de 2.600 costuma indicar que falta mover conteúdo para as camadas.")
     if info["tamanho_kb"] > 700:
         A("A01", f"arquivo com {info['tamanho_kb']} KB; verifique SVGs com detalhe excessivo.")
     if info["svgs"] == 0:
@@ -322,7 +322,7 @@ def validar(caminho, evidencias=None):
                         E("E21", f'afirmação {a.get("id")} atribuída a uma fonte, mas não verificada. Remova-a do estudo ou registre-a em "nao_verificado" e declare a lacuna.')
                     if a.get("fonte") not in rf:
                         E("E20", f'afirmação {a.get("id")} aponta para fonte inexistente no registro: {a.get("fonte")}.')
-                    if a.get("tipo") in ("literal", "parafrase", "secundaria") and len((a.get("trecho_fonte") or "").strip()) < 20:
+                    if a.get("tipo") in ("literal", "parafrase", "secundaria", "fornecido") and len((a.get("trecho_fonte") or "").strip()) < 20:
                         E("E21", f'afirmação {a.get("id")}: falta "trecho_fonte" (o trecho lido na fonte que sustenta a atribuição).')
             for q in literais:
                 alvo = norm(q["original"] or q["texto"])
