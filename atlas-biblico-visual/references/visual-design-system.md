@@ -24,6 +24,7 @@ A referência é um **atlas ilustrado**: papel claro, tinta escura, poucas cores
 - **Prancha, não cartão.** Figuras são pranchas de atlas (filete duplo, canto reto). Texto corrido, citações e camadas não ficam em caixas; só o que se clica tem forma de botão.
 - **Letreiro de mapa.** Rótulos pequenos vão em itálico, com maiúscula só na primeira letra. Nada de CAIXA ALTA espaçada, de pontos medianos entre metadados ("A · B · C") nem de setas penduradas em links.
 - **A ousadia fica num lugar só:** a imagem de abertura. Todo o resto é contido.
+- **Cartografia do argumento.** O nome da direção: o texto bíblico é tratado como território, e o estudo, como o mapa de quem o atravessa. Por isso a abertura é um percurso com marcos numerados (alfinetes com anel de papel, como em carta náutica), as partes são paradas, as conexões são rotas e a legenda diz o que é dado e o que é interpretação. Na dúvida entre acrescentar um elemento e refinar um que já existe — alinhar, dar margem, tirar um rótulo —, refine.
 - **Sem formas aleatórias.** Círculos e blobs decorativos sem sentido estão proibidos; cada forma representa algo do texto.
 
 ## 2. Paleta e tipografia
