@@ -1,0 +1,513 @@
+{
+ "estudo": "Dois trilhos, um só caminho — soberania de Deus e responsabilidade humana",
+ "data": "2026-12-13",
+ "ferramentas": {
+  "texto_biblico": "scripts/bible_lookup.py (Bíblia Livre empacotada)",
+  "web": "busca e leitura de páginas públicas; trechos copiados literalmente dos textos devolvidos pelas ferramentas de leitura",
+  "linguas": "nenhuma ferramenta de línguas originais usada"
+ },
+ "fontes": [
+  {
+   "id": "f1",
+   "classe": "biblia",
+   "autor": "Diego Santos, Mario Sérgio e Marco Teles",
+   "obra": "Bíblia Livre (BLIVRE)",
+   "local": "Gn 37, 45 e 50; Is 10; At 2, 4, 13, 18 e 27; Fp 2; Jo 6; Rm 9–11; Dt 29–30; Ez 18; Lm 3; Pv 16; Dn 4; Ef 1; Tg 1; Mt 11 e 23; Jó 1; Sl 2; Is 54",
+   "url": "https://github.com/blivre/BibliaLivre",
+   "acesso": "2026-12-13",
+   "obtida_por": "arquivo empacotado na skill (assets/biblia-livre.json.gz), via scripts/bible_lookup.py; versão do repositório de 2025-01-12"
+  },
+  {
+   "id": "f2",
+   "classe": "primaria",
+   "autor": "Assembleia de Westminster",
+   "obra": "Confissão de Fé de Westminster (1643–46), texto em português",
+   "local": "cap. III.1 e 8; V.2-4; IX.1; X.1, com as referências bíblicas da edição",
+   "url": "https://ipcambe.ipb.org.br/boletim/confissao-de-fe-de-westminster",
+   "acesso": "2026-12-13",
+   "obtida_por": "leitura da página pública com ferramenta de busca/leitura na web; trecho copiado literalmente do texto devolvido. Segunda edição conferida: https://www.ipmanancial.org.br/biblioteca/confissao-de-westminster/capitulo-3-dos-eternos-decretos-de-deus/ (e capítulos 5, 9 e 10), que reproduz o PDF da IPB intitulado 'A Confissão de Fé de Westminster (1643–46)'. As duas edições diferem em detalhes de redação."
+  },
+  {
+   "id": "f3",
+   "classe": "primaria",
+   "autor": "João Calvino",
+   "obra": "Institutes of the Christian Religion, trad. Henry Beveridge (1845, segundo a CCEL)",
+   "local": "livro II, cap. 4, seções 1-2",
+   "url": "https://www.ccel.org/ccel/calvin/institutes.iv.v.html",
+   "acesso": "2026-12-13",
+   "obtida_por": "leitura da página pública com ferramenta de busca/leitura na web; trecho copiado literalmente do texto devolvido"
+  },
+  {
+   "id": "f4",
+   "classe": "primaria",
+   "autor": "João Calvino",
+   "obra": "Commentary on Genesis, vol. 2, trad. John King",
+   "local": "comentário a Gênesis 50:20",
+   "url": "https://ccel.org/ccel/calvin/calcom02/calcom02.xxviii.i.html",
+   "acesso": "2026-12-13",
+   "obtida_por": "leitura da página pública com ferramenta de busca/leitura na web; trecho copiado literalmente do texto devolvido"
+  },
+  {
+   "id": "f5",
+   "classe": "primaria",
+   "autor": "C. H. Spurgeon",
+   "obra": "Sovereign Grace and Man’s Responsibility (sermão nº 207, 1º ago. 1858)",
+   "local": "sermão inteiro, sobre Romanos 10:20-21",
+   "url": "https://www.spurgeon.org/resource-library/sermons/sovereign-grace-and-mans-responsibility/",
+   "acesso": "2026-12-13",
+   "obtida_por": "leitura da página pública com ferramenta de busca/leitura na web; trecho copiado literalmente do texto devolvido"
+  },
+  {
+   "id": "f6",
+   "classe": "primaria",
+   "autor": "D. A. Carson",
+   "obra": "On Being Prepared for Suffering and Evil (Part 2), transcrição de palestra, 27 jun. 2005",
+   "local": "seção 4, 'Insights from the mystery of providence'",
+   "url": "https://www.thegospelcoalition.org/sermon/on-being-prepared-for-suffering-and-evil-part-2",
+   "acesso": "2026-12-13",
+   "obtida_por": "leitura da página pública com ferramenta de busca/leitura na web; trecho copiado literalmente do texto devolvido"
+  },
+  {
+   "id": "f7",
+   "classe": "primaria",
+   "autor": "Remonstrantes (1610); ed. e trad. Philip Schaff",
+   "obra": "The Five Arminian Articles. A.D. 1610, em The Creeds of Christendom, v. III",
+   "local": "artigos I, III e IV",
+   "url": "https://ccel.org/ccel/schaff/creeds3/creeds3.iv.xv.html",
+   "acesso": "2026-12-13",
+   "obtida_por": "leitura da página pública com ferramenta de busca/leitura na web; trecho copiado literalmente do texto devolvido"
+  },
+  {
+   "id": "f8",
+   "classe": "primaria",
+   "autor": "Sínodo de Dordrecht (1618–19)",
+   "obra": "The Canons of Dort, versão inglesa aprovada pelo Sínodo de 2011 da Christian Reformed Church",
+   "local": "introdução; I.5-6; II.5-6; III/IV.8-10, 12-13, 16",
+   "url": "https://www.crcna.org/welcome/beliefs/confessions/canons-dort",
+   "acesso": "2026-12-13",
+   "obtida_por": "leitura da página pública com ferramenta de busca/leitura na web; trecho copiado literalmente do texto devolvido"
+  },
+  {
+   "id": "f9",
+   "classe": "primaria",
+   "autor": "John Wesley",
+   "obra": "On Working Out Our Own Salvation (sermão 85), texto da edição de 1872",
+   "local": "partes II e III",
+   "url": "https://www.ccel.org/w/wesley/sermons/sermons-html/serm-085.html",
+   "acesso": "2026-12-13",
+   "obtida_por": "leitura da página pública com ferramenta de busca/leitura na web; trecho copiado literalmente do texto devolvido"
+  },
+  {
+   "id": "f10",
+   "classe": "primaria",
+   "autor": "John Piper",
+   "obra": "A Response to J. I. Packer on the So-Called Antinomy Between the Sovereignty of God and Human Responsibility (1º mar. 1976)",
+   "local": "artigo inteiro",
+   "url": "https://www.desiringgod.org/articles/a-response-to-j-i-packer-on-the-so-called-antinomy-between-the-sovereignty-of-god-and-human-responsibility",
+   "acesso": "2026-12-13",
+   "obtida_por": "leitura da página pública com ferramenta de busca/leitura na web; trecho copiado literalmente do texto devolvido. Primária para a posição de Piper; secundária para o que Packer e Edwards afirmam."
+  },
+  {
+   "id": "f11",
+   "classe": "primaria",
+   "autor": "J. I. Packer",
+   "obra": "Evangelism and the Sovereignty of God (Chicago: InterVarsity Press, 1961)",
+   "local": "p. 18-23, conforme transcrição de Piper",
+   "url": "",
+   "acesso": "2026-12-13",
+   "obtida_por": "NÃO CONSULTADA. Dados bibliográficos e trechos conhecidos apenas pela fonte f10."
+  }
+ ],
+ "afirmacoes": [
+  {
+   "id": "a01",
+   "onde": "I. A pergunta › citação de Carson (A)",
+   "tipo": "literal",
+   "fonte": "f6",
+   "afirmacao": "Deus é totalmente soberano, mas sua soberania nunca atenua a responsabilidade humana.",
+   "trecho_fonte": "A. God is utterly sovereign, but his sovereignty never functions to mitigate human responsibility.",
+   "verificado": true
+  },
+  {
+   "id": "a02",
+   "onde": "I. A pergunta › citação de Carson (B)",
+   "tipo": "literal",
+   "fonte": "f6",
+   "afirmacao": "Os seres humanos são moralmente responsáveis, mas isso nunca torna Deus absolutamente contingente.",
+   "trecho_fonte": "B. Human beings are morally responsible creatures, but their moral responsibility never functions to make God absolutely contingent.",
+   "verificado": true,
+   "observacao": "Na transcrição, A e B são subtítulos consecutivos."
+  },
+  {
+   "id": "a03",
+   "onde": "I. A pergunta › 'contingente' e compatibilismo",
+   "tipo": "parafrase",
+   "fonte": "f6",
+   "afirmacao": "'Contingente' = dependente de nós, alguém que só responde; compatibilismo é a tese de que as duas proposições são compatíveis, sem pretender mostrar como.",
+   "trecho_fonte": "However, their moral responsibility never functions to make God secondary, absolutely contingent, dependent upon us in some way, or merely a responder. […] The fact that they belong together is sometimes called, in philosophical theology, compatibilism, which is merely the assertion that both of these propositions are mutually compatible. That’s all it is. Compatibilism doesn’t pretend that it can show exactly how they are compatible.",
+   "verificado": true
+  },
+  {
+   "id": "a04",
+   "onde": "II. Textos › 1 José › segundo parágrafo",
+   "tipo": "parafrase",
+   "fonte": "f6",
+   "afirmacao": "Num só e mesmo evento, Deus intentou o bem e os irmãos o mal; a soberania e a responsabilidade ficam preservadas.",
+   "trecho_fonte": "Rather, in one and the same event, we’re told, God intended it for good and you intended it for evil. God’s sovereignty is preserved and so also is human responsibility.",
+   "verificado": true
+  },
+  {
+   "id": "a05",
+   "onde": "II. Textos › 1 José › Aprofundar: um só verbo",
+   "tipo": "parafrase",
+   "fonte": "f4",
+   "afirmacao": "A versão latina que acompanha o comentário repete o verbo cogitare nas duas frases; a inglesa contrasta 'thought' e 'meant'.",
+   "trecho_fonte": "Vos quidem cogitasis adversum me malum: Deus autem cogitavit illud in bonum",
+   "verificado": true,
+   "observacao": "A grafia 'cogitasis' é a da página da CCEL. O inglês do verso na mesma página: 'ye thought evil against me; but God meant it unto good'. O hebraico não foi conferido."
+  },
+  {
+   "id": "a06",
+   "onde": "II. Textos › 3 A cruz › teste de Carson",
+   "tipo": "parafrase",
+   "fonte": "f6",
+   "afirmacao": "Sem o v. 28 a cruz vira acidente da política local; sem o v. 27 os culpados somem; quem abre mão de uma das proposições acaba destruindo a cruz.",
+   "trecho_fonte": "Now suppose for a moment that we ripped verse 27 out and just kept verse 28. All the events that go up to the cross, then, are God’s own doing. We don’t worry about any human agents or their responsibility or otherwise. […] What I want to argue is that these two propositions have to be believed by any thinking Christian or else, sooner or later, what you destroy is the cross.",
+   "verificado": true,
+   "observacao": "O caso inverso (ficar com o v. 27 e perder o 28: a cruz por 'cheap political expediency in the first century') foi lido na mesma seção."
+  },
+  {
+   "id": "a07",
+   "onde": "III. Formulação › Westminster › citação III.1",
+   "tipo": "literal",
+   "fonte": "f2",
+   "afirmacao": "Deus ordenou tudo quanto acontece, sem ser autor do pecado, sem violentar a vontade da criatura e sem tirar a liberdade das causas secundárias.",
+   "trecho_fonte": "Desde toda a eternidade, Deus, pelo muito sábio e santo conselho da sua própria vontade, ordenou livre e inalteravelmente tudo quanto acontece, porém de modo que nem Deus é o autor do pecado, nem violentada é a vontade da criatura, nem é tirada a liberdade ou contingência das causas secundárias, antes estabelecidas.",
+   "verificado": true,
+   "observacao": "Texto da edição publicada pela IP de Cambé. A edição da Biblioteca Manancial (PDF da IPB) traz 'nem violentada é à vontade da criatura', com crase, que parece erro tipográfico."
+  },
+  {
+   "id": "a08",
+   "onde": "III. Formulação › Westminster › capítulo V",
+   "tipo": "parafrase",
+   "fonte": "f2",
+   "afirmacao": "Deus é a causa primária; as coisas sucedem conforme a natureza das causas secundárias, necessária, livre ou contingentemente (V.2); Deus costuma empregar meios (V.3).",
+   "trecho_fonte": "Posto que, em relação à presciência e ao decreto de Deus, que é a causa primária, todas as coisas acontecem imutável e infalivelmente, contudo, pela mesma providência, Deus ordena que elas sucedam conforme a natureza das causas secundárias, necessárias, livre ou contingentemente. […] Na sua providência ordinária Deus emprega meios; todavia, ele é livre para operar sem eles, sobre eles ou contra eles, segundo o seu arbítrio.",
+   "verificado": true
+  },
+  {
+   "id": "a09",
+   "onde": "III. Formulação › Westminster › IX.1",
+   "tipo": "parafrase",
+   "fonte": "f2",
+   "afirmacao": "A vontade humana não é forçada nem para o bem nem para o mal.",
+   "trecho_fonte": "liberdade natural, que ela nem é forçada para o bem nem para o mal",
+   "verificado": true,
+   "observacao": "Trecho lido na edição da Biblioteca Manancial (capítulo 9)."
+  },
+  {
+   "id": "a10",
+   "onde": "III. Formulação › Westminster › X.1",
+   "tipo": "parafrase",
+   "fonte": "f2",
+   "afirmacao": "Os chamados eficazmente vêm a Cristo 'mui livremente'.",
+   "trecho_fonte": "atraindo-os eficazmente a Jesus Cristo, mas de maneira que eles vêm mui livremente, sendo para isso dispostos pela sua graça.",
+   "verificado": true
+  },
+  {
+   "id": "a11",
+   "onde": "III. Formulação › Westminster › referências bíblicas",
+   "tipo": "parafrase",
+   "fonte": "f2",
+   "afirmacao": "Na edição consultada, as referências de III.1 incluem At 2:23 e 4:27-28, e as de V.2, Is 10:6-7.",
+   "trecho_fonte": "Isa. 45:6-7; Rom. 11:33; Heb. 6:17; Sal.5:4; Tiago 1:13-17; I João 1:5; Mat. 17:2; João 19:11; At.2:23; At. 4:27-28 e 27:23, 24, 34. […] Jer. 32:19; At. 2:13; Gen. 8:22; Jer. 31:35; Isa.10:6-7.",
+   "verificado": true,
+   "observacao": "A lista tem erros evidentes de digitação na fonte ('Mat. 17:2', 'At. 2:13'); só as referências sem dúvida foram mencionadas no estudo."
+  },
+  {
+   "id": "a12",
+   "onde": "V. Limites › Westminster III.8",
+   "tipo": "literal",
+   "fonte": "f2",
+   "afirmacao": "A predestinação é um 'alto mistério', a ser tratado 'com especial prudência e cuidado'.",
+   "trecho_fonte": "A doutrina deste alto mistério de predestinação deve ser tratada com especial prudência e cuidado",
+   "verificado": true
+  },
+  {
+   "id": "a13",
+   "onde": "III. Formulação › Calvino › exemplo de Jó",
+   "tipo": "parafrase",
+   "fonte": "f3",
+   "afirmacao": "O mesmo ato é atribuído a Deus, a Satanás e a homens; distingue-se pelo fim e pelo modo: Deus exercita a paciência do servo, Satanás quer o desespero, os caldeus querem lucro.",
+   "trecho_fonte": "Job, however, recognises it as the work of God, saying, that what the Chaldeans had plundered, “the Lord” had “taken away.” How can we attribute the same work to God, to Satan, and to man, without either excusing Satan by the interference of God, or making God the author of the crime? This is easily done, if we look first to the end, and then to the mode of acting. The Lord designs to exercise the patience of his servant by adversity; Satan’s plan is to drive him to despair; while the Chaldeans are bent on making unlawful gain by plunder.",
+   "verificado": true
+  },
+  {
+   "id": "a14",
+   "onde": "III. Formulação › Calvino › citação sobre Gn 50:20",
+   "tipo": "literal",
+   "fonte": "f4",
+   "afirmacao": "José foi vendido pelo perverso consentimento dos irmãos e pela secreta providência de Deus.",
+   "trecho_fonte": "Thus we may say with truth and propriety, that Joseph was sold by the wicked consent of his brethren, and by the secret providence of God.",
+   "verificado": true
+  },
+  {
+   "id": "a15",
+   "onde": "III. Formulação › Calvino › último parágrafo",
+   "tipo": "parafrase",
+   "fonte": "f4",
+   "afirmacao": "Deus não ficou apenas parado, soltando as rédeas da malícia humana para aproveitá-la depois; e os homens ficam presos à culpa por sua própria vontade perversa.",
+   "trecho_fonte": "For neither did God merely remain at rest, and by conniving for a time, let loose the reins of human malice, in order that afterwards he might make use of this occasion; but, at his own will, he appointed the order of acting which he intended to be fixed and certain. […] For as God is never without a just cause for his actions, so men are held in the chains of guilt by their own perverse will.",
+   "verificado": true
+  },
+  {
+   "id": "a16",
+   "onde": "III. Formulação › Spurgeon › primeiro parágrafo (e legenda da abertura)",
+   "tipo": "parafrase",
+   "fonte": "f5",
+   "afirmacao": "O sistema da verdade não é uma linha, mas duas; negar a presidência de Deus leva perto do ateísmo, negar a responsabilidade leva ao antinomismo ou fatalismo.",
+   "trecho_fonte": "The system of truth is not one straight line, but two. No man will ever get a right view of the gospel until he knows how to look at the two lines at once. […] Now, if I were to declare that man was so free to act, that there was no presidence of God over his actions, I should be driven very near to Atheism; and if, on the other hand, I declare that God so overrules all things, as that man is not free enough to be responsible, I am driven at once into Antinomianism or fatalism.",
+   "verificado": true
+  },
+  {
+   "id": "a17",
+   "onde": "III. Formulação › Spurgeon › citação das duas linhas",
+   "tipo": "literal",
+   "fonte": "f5",
+   "afirmacao": "As duas verdades não se soldam em bigorna humana; são linhas quase paralelas que se encontram na eternidade, junto ao trono de Deus.",
+   "trecho_fonte": "These two truths, I do not believe, can ever be welded into one upon any human anvil, but one they shall be in eternity: they are two lines that are so nearly parallel, that the mind that shall pursue them farthest, will never discover that they converge; but they do converge, and they will meet somewhere in eternity, close to the throne of God, whence all truth doth spring.",
+   "verificado": true
+  },
+  {
+   "id": "a18",
+   "onde": "III. Formulação › Spurgeon › último parágrafo",
+   "tipo": "parafrase",
+   "fonte": "f5",
+   "afirmacao": "Ninguém será responsável pela sua condenação senão você mesmo; a verdade não está entre os dois extremos, mas nos dois.",
+   "trecho_fonte": "Remember, no one will be responsible for your damnation but yourself, at the last great day. […] I do not think the truth lies between the two extremes, but in them both.",
+   "verificado": true
+  },
+  {
+   "id": "a19",
+   "onde": "III. Formulação › Spurgeon › Aprofundar: 'reconcilio amigos'",
+   "tipo": "literal",
+   "fonte": "f5",
+   "afirmacao": "As duas verdades não precisam de reconciliação; nunca tentou reconciliá-las porque nunca viu discrepância.",
+   "trecho_fonte": "You ask me to reconcile the two. I answer, they do not want any reconcilement; I never tried to reconcile them to myself, because I could never see a discrepancy.",
+   "verificado": true
+  },
+  {
+   "id": "a20",
+   "onde": "IV. Divergências › Aprofundar: negar o dever de crer",
+   "tipo": "parafrase",
+   "fonte": "f5",
+   "afirmacao": "Spurgeon critica os 'ultracalvinistas' que desprezam quem ensina ser dever do homem arrepender-se e crer; treme ao pensar em ministros que dizem ao pecador que não é culpado se não buscar o Salvador.",
+   "trecho_fonte": "Oh! I do tremble sometimes when I think of that class of ministers who tell sinners that they are not guilty if they do not seek the Saviour.",
+   "verificado": true,
+   "observacao": "No mesmo trecho ele fala dos 'Ultra-Calvinists' que chamam de 'Mongrel Calvinists' os que ensinam 'that it is the duty of man to repent and believe'."
+  },
+  {
+   "id": "a21",
+   "onde": "IV. Divergências › leitura de Dort",
+   "tipo": "parafrase",
+   "fonte": "f8",
+   "afirmacao": "A culpa da incredulidade está no ser humano (I.5); a promessa deve ser anunciada a todos (II.5); que uns recebam a fé e outros não procede do decreto (I.6); a conversão é creditada a Deus, não à livre escolha (III/IV.10); o chamado é sério (III/IV.8).",
+   "trecho_fonte": "The cause or blame for this unbelief, as well as for all other sins, is not at all in God, but in humanity. Faith in Jesus Christ, however, and salvation through him is a free gift of God. […] The fact that some receive from God the gift of faith within time, and that others do not, stems from his eternal decree. […] This promise, together with the command to repent and believe, ought to be announced and declared without differentiation or discrimination to all nations and people, to whom God in his good pleasure sends the gospel. […] must not be credited to human effort, as though one distinguishes oneself by free choice from others who are furnished with equal or sufficient grace […] No, it must be credited to God […] Nevertheless, all who are called through the gospel are called earnestly",
+   "verificado": true
+  },
+  {
+   "id": "a22",
+   "onde": "IV. Divergências › Dort III/IV.16 (lista e citação em Aprofundar)",
+   "tipo": "literal",
+   "fonte": "f8",
+   "afirmacao": "A graça não age como em troncos e pedras, não anula nem coage a vontade: reaviva, cura, reforma e a dobra de volta.",
+   "trecho_fonte": "so also this divine grace of regeneration does not act in people as if they were blocks and stones; nor does it abolish the will and its properties or coerce a reluctant will by force, but spiritually revives, heals, reforms, and—in a manner at once pleasing and powerful—bends it back.",
+   "verificado": true
+  },
+  {
+   "id": "a23",
+   "onde": "IV. Divergências › leitura remonstrante, artigos I e III",
+   "tipo": "parafrase",
+   "fonte": "f7",
+   "afirmacao": "Deus determinou salvar os que, pela graça, crerem e perseverarem (I); o homem caído não pode por si pensar, querer nem fazer o bem; precisa nascer de novo pelo Espírito (III).",
+   "trecho_fonte": "That God, by an eternal, unchangeable purpose in Jesus Christ his Son, before the foundation of the world, hath determined, out of the fallen, sinful race of men, to save in Christ, for Christ's sake, and through Christ, those who, through the grace of the Holy Ghost, shall believe on this his Son Jesus, and shall persevere in this faith and obedience of faith, through this grace, even to the end […] That man has not saving grace of himself, nor of the energy of his free will, inasmuch as he, in the state of apostasy and sin, can of and by himself neither think, will, nor do any thing that is truly good (such as saving Faith eminently is); but that it is needful that he be born again of God in Christ, through his Holy Spirit",
+   "verificado": true
+  },
+  {
+   "id": "a24",
+   "onde": "IV. Divergências › artigo IV remonstrante (parágrafo, lista e citação em Aprofundar)",
+   "tipo": "literal",
+   "fonte": "f7",
+   "afirmacao": "Todo bem se deve à graça; mas o modo de operação da graça não é irresistível, pois muitos resistiram ao Espírito Santo (Atos 7).",
+   "trecho_fonte": "But as respects the mode of the operation of this grace, it is not irresistible, inasmuch as it is written concerning many, that they have resisted the Holy Ghost.",
+   "verificado": true,
+   "observacao": "Contexto lido: 'so that all good deeds or movements, that can be conceived, must be ascribed to the grace of God in Christ.' A referência 'Acts vii.' vem logo depois da frase citada."
+  },
+  {
+   "id": "a25",
+   "onde": "IV. Divergências › Wesley, graça preveniente",
+   "tipo": "parafrase",
+   "fonte": "f9",
+   "afirmacao": "Ninguém está em estado de mera natureza; todos têm alguma medida de graça preveniente; ninguém peca por falta de graça, mas por não usar a que tem.",
+   "trecho_fonte": "there is no man that is in a state of mere nature; there is no man, unless he has quenched the Spirit, that is wholly void of the grace of God. No man living is entirely destitute of what is vulgarly called natural conscience. But this is not natural: It is more properly termed preventing grace. […] So that no man sins because he has not grace, but because he does not use the grace which he hath.",
+   "verificado": true
+  },
+  {
+   "id": "a26",
+   "onde": "IV. Divergências › Aprofundar › citação de Wesley",
+   "tipo": "literal",
+   "fonte": "f9",
+   "afirmacao": "Deus opera; portanto vocês podem operar. Deus opera; portanto vocês devem operar.",
+   "trecho_fonte": "First, God works; therefore you can work. Secondly, God works, therefore you must work.",
+   "verificado": true,
+   "observacao": "Na página, a frase vem precedida de 'For,' e está na parte III, antes do parágrafo numerado 3."
+  },
+  {
+   "id": "a27",
+   "onde": "IV. Divergências › Aprofundar › Dort III/IV.12",
+   "tipo": "parafrase",
+   "fonte": "f8",
+   "afirmacao": "A vontade renovada, movida por Deus, é ela mesma ativa; por isso se diz com razão que a pessoa crê e se arrepende.",
+   "trecho_fonte": "And then the will, now renewed, is not only activated and motivated by God, but in being activated by God is also itself active. For this reason, people themselves, by that grace which they have received, are also rightly said to believe and to repent.",
+   "verificado": true
+  },
+  {
+   "id": "a28",
+   "onde": "IV. Divergências › Aprofundar › Dort III/IV.8-9",
+   "tipo": "parafrase",
+   "fonte": "f8",
+   "afirmacao": "Os chamados pelo evangelho são chamados com seriedade; a culpa de não vir não é do evangelho, nem de Cristo, nem de Deus.",
+   "trecho_fonte": "Nevertheless, all who are called through the gospel are called earnestly. […] must not be blamed on the gospel, nor on Christ […] nor on God […] but on the people themselves who are called.",
+   "verificado": true
+  },
+  {
+   "id": "a29",
+   "onde": "V. Limites › Dort III/IV.13",
+   "tipo": "parafrase",
+   "fonte": "f8",
+   "afirmacao": "Nesta vida os crentes não compreendem plenamente o modo dessa obra.",
+   "trecho_fonte": "In this life believers cannot fully understand the way this work occurs",
+   "verificado": true
+  },
+  {
+   "id": "a30",
+   "onde": "IV. Divergências › Packer, 'antinomia'",
+   "tipo": "secundaria",
+   "fonte": "f10",
+   "afirmacao": "Packer define antinomia como aparência de contradição que não inventamos e não conseguimos explicar.",
+   "trecho_fonte": "He defines “antinomy” as “an appearance of contradiction between conclusions which seem equally logical, reasonable or necessary” (p. 18). It “is neither dispensable nor comprehensible...It is unavoidable and insoluble. We do not invent it, and we cannot explain it” (p. 21)",
+   "verificado": true,
+   "observacao": "Lido em Piper (f10), que transcreve Packer (f11). O livro de Packer não foi consultado."
+  },
+  {
+   "id": "a31",
+   "onde": "IV. Divergências › resposta de Piper",
+   "tipo": "parafrase",
+   "fonte": "f10",
+   "afirmacao": "As duas verdades não soam contraditórias a todos; investigar não é impróprio; a incapacidade moral não tira a responsabilidade, a natural sim (com Edwards).",
+   "trecho_fonte": "I disagree with both assumptions: everybody does not think the sovereignty of God and the responsibility of man are apparently contradictory (for example Jonathan Edwards), nor is it in my judgment, improper to probe into the very mind of God if done in the right spirit. […] The solution is this: Moral ability is not a prerequisite to accountability. Natural ability is.",
+   "verificado": true,
+   "observacao": "A obra de Edwards não foi consultada; o estudo só a menciona como apoio declarado por Piper."
+  },
+  {
+   "id": "a32",
+   "onde": "IV. Divergências › Carson, mistério no modo",
+   "tipo": "parafrase",
+   "fonte": "f6",
+   "afirmacao": "As proposições são compatíveis, mas não se explica exatamente como se encaixam.",
+   "trecho_fonte": "But that does not mean that we can explain exactly how they fit together.",
+   "verificado": true
+  },
+  {
+   "id": "a33",
+   "onde": "III. Formulação › linha do tempo: 1610 e 1618–19",
+   "tipo": "parafrase",
+   "fonte": "f8",
+   "afirmacao": "Os seguidores de Armínio apresentaram cinco pontos na Remonstrância de 1610; o Sínodo de Dort (1618–19) respondeu, e os Cânones seguem os cinco artigos.",
+   "trecho_fonte": "After Arminius’s death, his own followers presented their views on five of these points in the Remonstrance of 1610. […] Although in form there are only four points in the Canons of Dort, we speak properly of five points, because the Canons were structured to correspond to the five articles of the 1610 Remonstrance.",
+   "verificado": true,
+   "observacao": "A data 1610 aparece também no título da fonte f7: 'The Five Arminian Articles. A.D. 1610.'"
+  },
+  {
+   "id": "a34",
+   "onde": "III. Formulação › linha do tempo: 1858",
+   "tipo": "parafrase",
+   "fonte": "f5",
+   "afirmacao": "O sermão nº 207 foi pregado em 1º de agosto de 1858 no Music Hall, Royal Surrey Gardens.",
+   "trecho_fonte": "DELIVERED ON SABBATH MORNING, AUGUST 1, 1858",
+   "verificado": true,
+   "observacao": "Cabeçalho do sermão na página do Spurgeon Center; o local 'AT THE MUSIC HALL, ROYAL SURREY GARDENS' vem na mesma linha."
+  },
+  {
+   "id": "a35",
+   "onde": "III. Formulação › linha do tempo: 1643–46",
+   "tipo": "parafrase",
+   "fonte": "f2",
+   "afirmacao": "Datas da Confissão de Westminster conforme o título da edição da IPB.",
+   "trecho_fonte": "A CONFISSÃO DE FÉ DE WESTMINSTER (1643–46)",
+   "verificado": true,
+   "observacao": "Título do PDF da IPB reproduzido pela Biblioteca Manancial."
+  },
+  {
+   "id": "a36",
+   "onde": "II–VI › leitura dos textos bíblicos, figuras, quadros da seção V, balanço e aplicação",
+   "tipo": "sintese",
+   "fonte": null,
+   "afirmacao": "Seleção e leitura dos quatro textos, classificação das conexões, os três quadros 'afirmar / não concluir / não explica', o balanço das divergências e a aplicação são análise do estudo sobre o texto bíblico (f1).",
+   "trecho_fonte": "",
+   "verificado": true
+  }
+ ],
+ "nao_verificado": [
+  {
+   "o_que": "Frase 'eu nunca reconcilio amigos', atribuída a Spurgeon",
+   "motivo": "vista apenas em citação de terceiros; não localizada em fonte primária nesta sessão",
+   "decisao": "não citada; o estudo traz a frase efetivamente lida no sermão nº 207 e declara a lacuna"
+  },
+  {
+   "o_que": "J. I. Packer, Evangelism and the Sovereignty of God (1961)",
+   "motivo": "livro comercial, sem texto público consultável",
+   "decisao": "apresentado por via secundária (f10), com rótulo; listado como obra não consultada (f11)"
+  },
+  {
+   "o_que": "Jonathan Edwards, sobre capacidade natural e moral",
+   "motivo": "obra não aberta nesta sessão",
+   "decisao": "mencionado apenas como apoio declarado por Piper (f10)"
+  },
+  {
+   "o_que": "Lucas 22:22",
+   "motivo": "versículo vazio na cópia da Bíblia Livre empacotada na skill (Lc 14:5–24:53 sem texto)",
+   "decisao": "não citado; lacuna declarada na fonte 1 e na nota de método"
+  },
+  {
+   "o_que": "Atos 2:38 completo",
+   "motivo": "verso truncado na cópia empacotada ('…para perdão dos')",
+   "decisao": "citado apenas o imperativo 'Arrependei-vos'"
+  },
+  {
+   "o_que": "Hebraico de Gênesis 50:20",
+   "motivo": "nenhuma fonte aberta do texto hebraico consultada",
+   "decisao": "observação limitada às versões latina e inglesa da edição de Calvino (f4)"
+  },
+  {
+   "o_que": "Datas de vida dos autores; ano das primeiras edições de Calvino e do sermão de Wesley; ano da tradução de John King",
+   "motivo": "não conferidos em fonte",
+   "decisao": "omitidos"
+  },
+  {
+   "o_que": "Molinismo, teísmo aberto, Agostinho × Pelágio, Lutero × Erasmo",
+   "motivo": "nenhuma fonte lida",
+   "decisao": "omitidos; lacuna declarada na seção V e na nota de método"
+  },
+  {
+   "o_que": "Texto da Confissão de Westminster contra edição impressa oficial",
+   "motivo": "consultadas duas edições on-line, que divergem em detalhes de redação e trazem erros de digitação nas referências",
+   "decisao": "citações seguem a edição da IP de Cambé; divergência declarada na fonte 2"
+  },
+  {
+   "o_que": "Cânones de Dort em português",
+   "motivo": "não consultada edição em português",
+   "decisao": "tradução própria a partir da versão inglesa de 2011, com o original exibido"
+  }
+ ]
+}

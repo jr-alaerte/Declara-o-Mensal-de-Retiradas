@@ -1,0 +1,340 @@
+{
+  "estudo": "naum-1-7.html",
+  "data": "2026-12-13",
+  "ferramentas": {
+    "texto_biblico": "scripts/bible_lookup.py (Bíblia Livre, versão do repositório de 2025-01-12)",
+    "web": "ferramentas de busca e leitura de páginas disponíveis na sessão (Parallel Search web_search/web_fetch, Keenable search/fetch, Exa search/fetch); a rede direta do contêiner (curl) não alcança os sites consultados",
+    "observacao": "Resultados de busca não foram tratados como leitura. Só entram como fonte as páginas efetivamente abertas."
+  },
+  "fontes": [
+    {
+      "id": "f1",
+      "classe": "biblia",
+      "autor": "Diego Santos, Mario Sérgio e Marco Teles",
+      "obra": "Bíblia Livre (BLIVRE)",
+      "local": "Naum 1–3; Êx 34:6-7; Sl 1:6; 34:8; 37:39-40; 2Tm 2:19",
+      "url": "http://sites.google.com/site/biblialivre/",
+      "acesso": "integral, offline",
+      "obtida_por": "scripts/bible_lookup.py"
+    },
+    {
+      "id": "f2",
+      "classe": "primaria",
+      "autor": "Hernandes Dias Lopes",
+      "obra": "Naum e Sofonias: justiça e graça (Comentários Expositivos Hagnos). Editora Hagnos, 2019",
+      "local": "capítulo 2, comentário a Na 1.6-8; trechos exibidos pela busca interna do Google Livros, sem número de página",
+      "url": "https://books.google.com/books?id=P2CmDwAAQBAJ&hl=pt-BR&q=fortaleza+no+dia+da+ang%C3%BAstia",
+      "acesso": "parcial: trechos curtos exibidos com permissão da editora ('Páginas exibidas com permissão de Editora Hagnos'); 'Sem visualização disponível para esta página'",
+      "obtida_por": "web_fetch (Parallel Search) sobre books.google.com/books?id=P2CmDwAAQBAJ&hl=pt-BR&q=..., com as consultas: fortaleza no dia da angústia; \"O SENHOR é bom\"; \"conhece os que nele se refugiam\"; \"(1.7)\"; \"1.7\" bondade; Spurgeon versículo tempestade; \"terror de Seus inimigos\"; \"refúgio do Seu povo\""
+    },
+    {
+      "id": "f3",
+      "classe": "primaria",
+      "autor": "Hernandes Dias Lopes",
+      "obra": "Naum e Sofonias: justiça e graça — amostra de leitura do e-book",
+      "local": "sumário, prefácio e início da introdução; sem paginação",
+      "url": "https://pt.everand.com/book/420347907/Naum-e-Sofonias-Justica-e-graca",
+      "acesso": "parcial: amostra pública que termina dentro da introdução",
+      "obtida_por": "web_fetch (Parallel Search) e fetch_page_content (Keenable)"
+    },
+    {
+      "id": "f4",
+      "classe": "primaria",
+      "autor": "Hernandes Dias Lopes",
+      "obra": "Arrependeu-se de ter se arrependido (coluna, 9 nov. 2018)",
+      "local": "texto integral da coluna",
+      "url": "https://guiame.com.br/colunistas/hernandes-dias-lopes/arrependeu-se-de-ter-se-arrependido.html",
+      "acesso": "integral, público",
+      "obtida_por": "web_fetch (Parallel Search) e fetch_page_content (Keenable)"
+    },
+    {
+      "id": "f5",
+      "classe": "primaria",
+      "autor": "João Calvino",
+      "obra": "Commentaries on the Twelve Minor Prophets, v. 3 (Jonah, Micah, Nahum). Tradução de John Owen",
+      "local": "comentário a Naum 1:7, com notas do editor",
+      "url": "https://ccel.org/ccel/calvin/comment3/comm_vol28/htm/v.1.vii.htm",
+      "acesso": "integral, público",
+      "obtida_por": "web_fetch (Parallel Search), página lida por inteiro duas vezes; folha de rosto em https://ccel.org/ccel/calvin/calcom28/calcom28.i.html"
+    },
+    {
+      "id": "f6",
+      "classe": "primaria",
+      "autor": "Charles H. Spurgeon",
+      "obra": "The Stronghold (sermão sobre Naum 1:7, datado de 11 jan. 1883)",
+      "local": "texto integral do sermão",
+      "url": "https://www.spurgeon.org/sermons/the-stronghold",
+      "acesso": "integral, público",
+      "obtida_por": "web_fetch (Parallel Search) e fetch_page_content (Keenable)"
+    },
+    {
+      "id": "f7",
+      "classe": "dados",
+      "autor": "Google Livros; Logos",
+      "obra": "Fichas de catálogo de Naum e Sofonias: justiça e graça",
+      "local": "dados bibliográficos",
+      "url": "https://books.google.com/books?vid=ISBN9788577422531",
+      "acesso": "público",
+      "obtida_por": "web_fetch; segunda ficha em https://www.logos.com/product/188496/naum-e-sofonias-comentarios-expositivos-hagnos"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "id": "a01",
+      "onde": "autores / Lopes / título do capítulo",
+      "tipo": "literal",
+      "fonte": "f3",
+      "afirmacao": "O capítulo 2 se intitula 'Deus é o refúgio do Seu povo e o terror dos Seus inimigos (Na 1.1-15)'.",
+      "trecho_fonte": "2. Deus é o refúgio do Seu povo e o terror dos Seus inimigos — (Na 1.1-15)",
+      "verificado": true,
+      "observacao": "Sumário da amostra do Everand; confirmado pelo trecho do Google Livros 'Capítulo 2 Deus é o refúgio do Seu povo e o terror dos Seus inimigos (Na 1.1-15)'."
+    },
+    {
+      "id": "a02",
+      "onde": "autores / Lopes / primeira citação em bloco",
+      "tipo": "literal",
+      "fonte": "f2",
+      "afirmacao": "Lopes: Deus é terror dos inimigos e protetor do seu povo.",
+      "trecho_fonte": "... bondade protege Seu povo (1.6-8) Destacamos a seguir algumas lições. Em primeiro lugar, a ira de Deus é irresistível ... (1.7). Ao mesmo tempo que Deus é o terror de Seus inimigos, é também o protetor de Seu povo. Deus é protetor, consolador e amigo do Seu povo. Concordo com David Baker quando ele diz que, em justaposição ao poder de Deus na ira ...",
+      "verificado": true,
+      "observacao": "Trecho do Google Livros, consulta \"(1.7)\"; rótulo 'Página' sem número. Relido em 13 dez. 2026 na consulta \"terror de Seus inimigos\"."
+    },
+    {
+      "id": "a03",
+      "onde": "autores / Lopes / parágrafo antes da primeira citação",
+      "tipo": "parafrase",
+      "fonte": "f2",
+      "afirmacao": "No bloco dos versos 6 a 8, Lopes tira lições e a primeira é que a ira de Deus é irresistível.",
+      "trecho_fonte": "(1.6-8) Destacamos a seguir algumas lições. Em primeiro lugar, a ira de Deus é irresistível",
+      "verificado": true,
+      "observacao": "O trecho é cortado pelo Google; o desenvolvimento da lição não foi lido."
+    },
+    {
+      "id": "a04",
+      "onde": "autores / Lopes / frase sobre Spurgeon e as três verdades (citações em linha)",
+      "tipo": "literal",
+      "fonte": "f2",
+      "afirmacao": "Lopes cita Spurgeon ('tudo é calmo neste versículo...') e anuncia três verdades.",
+      "trecho_fonte": "... Spurgeon diz que tudo é calmo neste versículo, embora todo o contexto seja açoitado por uma terrível tempestade.20 Três verdades são aqui destacadas por Naum. Primeiro, Deus é bom (1.7a). O SENHOR é bom... Deus é bom em Seu caráter e em ...",
+      "verificado": true,
+      "observacao": "Trecho do Google Livros, consulta 'Spurgeon versículo tempestade'; sem número de página. A nota 20 não é exibida."
+    },
+    {
+      "id": "a05",
+      "onde": "autores / Lopes / citação em bloco 1.7a",
+      "tipo": "literal",
+      "fonte": "f2",
+      "afirmacao": "Lopes sobre 'Deus é bom'.",
+      "trecho_fonte": "... O SENHOR é bom ... Deus é bom em Seu caráter e em Suas obras. Sua bondade nos conduz ao arrependimento. Sua bondade nos oferece graça. Sua bondade leva- o a dar-nos o que não merecemos. Porque Ele é bom, somos cercados de cuidado e ...",
+      "verificado": true,
+      "observacao": "Trecho do Google Livros, consulta \"O SENHOR é bom\"; sem número de página. A frase com o artefato 'leva- o' não foi citada."
+    },
+    {
+      "id": "a06",
+      "onde": "autores / Lopes / citação em bloco 1.7b",
+      "tipo": "literal",
+      "fonte": "f2",
+      "afirmacao": "Lopes sobre a fortaleza: muralhas de Nínive versus a proteção de Deus.",
+      "trecho_fonte": "... fortaleza no dia da angústia (1.7b). ... é fortaleza no dia da angústia ... Nínive estava cercada por fortes e altas muralhas, mas a proteção do povo de Deus não são muros altos nem armas sofisticadas. O próprio Deus é a nossa fortaleza. Ele é o nosso alto refúgio. É ...",
+      "verificado": true,
+      "observacao": "Trecho do Google Livros; a consulta 'fortaleza no dia da angústia' termina em 'O próprio Deus é a nossa fortaleza ...' e a consulta \"(1.7)\" mostra a continuação 'Ele é o nosso alto refúgio. É ...'. Sem número de página."
+    },
+    {
+      "id": "a07",
+      "onde": "autores / Lopes / citação em bloco 1.7c",
+      "tipo": "literal",
+      "fonte": "f2",
+      "afirmacao": "Lopes sobre 'conhece': conhecimento relacional.",
+      "trecho_fonte": "... conhece os que nEle se refugiam (1.7c). ... conhece os que nele se refugiam. Esse conhecimento de Deus não é apenas intelectual, mas sobretudo relacional. Deus nos ama e relaciona-se intimamente conosco. Somos dEle. Pertencemos a Ele ...",
+      "verificado": true,
+      "observacao": "Trecho do Google Livros, consulta \"conhece os que nele se refugiam\"; sem número de página."
+    },
+    {
+      "id": "a08",
+      "onde": "autores / Lopes / coluna de 2018 (citação em linha)",
+      "tipo": "literal",
+      "fonte": "f4",
+      "afirmacao": "Na coluna, Lopes resume Na 1:7 ao lado do castigo dos inimigos.",
+      "trecho_fonte": "Ao mesmo tempo que o castigo de Deus veio implacável sobre seus inimigos, Naum chegou dizer que o Senhor é bom, é fortaleza no dia da angústia e conhece aqueles que nele se refugiam.",
+      "verificado": true,
+      "observacao": "Grafia da fonte mantida ('chegou dizer')."
+    },
+    {
+      "id": "a09",
+      "onde": "contexto / Aprofundar: quando e para quem",
+      "tipo": "parafrase",
+      "fonte": "f3",
+      "afirmacao": "A introdução situa Naum por volta de 630 a.C. e registra a queda de Tebas (Nô-Amom) em 663 a.C.",
+      "trecho_fonte": "Jonas, cerca de 780 a.C., e Naum, mais ou menos em 630 a.C. [...] Tebas, a cidade egípcia de Nô-Amom, já havia sido conquistada em 663 a.C., por Assurbanipal, rei da Assíria (3.8-10)",
+      "verificado": true,
+      "observacao": "Duas frases da introdução, em pontos diferentes da amostra. Datas não conferidas em fonte histórica independente; o estudo diz isso."
+    },
+    {
+      "id": "a10",
+      "onde": "contexto / Aprofundar: quando e para quem",
+      "tipo": "parafrase",
+      "fonte": "f4",
+      "afirmacao": "Lopes registra o cerco de Nínive em 612 a.C.",
+      "trecho_fonte": "No ano 612 a.C., um exército das forças aliadas, composto de caldeus, medos e citas cercaram a cidade de Nínive.",
+      "verificado": true,
+      "observacao": ""
+    },
+    {
+      "id": "a11",
+      "onde": "autores / Calvino / primeiro parágrafo",
+      "tipo": "parafrase",
+      "fonte": "f5",
+      "afirmacao": "Deus não muda de natureza nem de forma como Proteu; trata os homens conforme a disposição deles; nada é mais próprio de Deus do que a bondade.",
+      "trecho_fonte": "not that God changes his nature, or that like Proteus he puts on various forms; but because he treats men according to their disposition. [...] There is indeed nothing more peculiar to God than goodness.",
+      "verificado": true,
+      "observacao": ""
+    },
+    {
+      "id": "a12",
+      "onde": "autores / Calvino / citação em bloco",
+      "tipo": "literal",
+      "fonte": "f5",
+      "afirmacao": "Deus, armado de vingança, não deixa de ser semelhante a si mesmo nem esquece a bondade.",
+      "trecho_fonte": "Though God then is armed with vengeance against his enemies he yet ceases not to be like himself, nor does he forget his goodness.",
+      "verificado": true,
+      "observacao": "Tradução nossa a partir do inglês de John Owen."
+    },
+    {
+      "id": "a13",
+      "onde": "autores / Calvino / segundo parágrafo",
+      "tipo": "parafrase",
+      "fonte": "f5",
+      "afirmacao": "'No dia da angústia' serve para que os fiéis não se julguem rejeitados; conhecer é não negligenciar, é o cuidado e a providência de Deus; o verso distingue os sinceros dos hipócritas.",
+      "trecho_fonte": "And he adds, in the day of distress, that the faithful may not think that they are rejected, when God tries their patience by adversities. [...] This to know, is no other thing than not to neglect them. [...] this knowledge is nothing else but the care of God, or his providence in preserving the faithful. The Prophet, at the same time, distinguishes the godly and sincere worshipers of God from hypocrites",
+      "verificado": true,
+      "observacao": ""
+    },
+    {
+      "id": "a14",
+      "onde": "texto / Aprofundar: a palavra fortaleza",
+      "tipo": "parafrase",
+      "fonte": "f5",
+      "afirmacao": "O editor da tradução inglesa anota que o termo vem de uma raiz que significa força e designa o que dá força: fortaleza, baluarte, proteção.",
+      "trecho_fonte": "is from ze, strength, and having the formative m, it attains a causative sense, and means that which affords or gives strength,--a fortress, a stronghold, or protection.-- Ed.",
+      "verificado": true,
+      "observacao": "Nota assinada 'Ed.', não de Calvino; o estudo atribui ao editor. A transliteração do hebraico aparece corrompida na página e não foi reproduzida."
+    },
+    {
+      "id": "a15",
+      "onde": "divergências / leitura 'Bom para socorrer' (latim em linha)",
+      "tipo": "literal",
+      "fonte": "f5",
+      "afirmacao": "Versão latina de Calvino para Na 1:7.",
+      "trecho_fonte": "Bonus Jehova ad fortitudinem in die angustiae, et cognoscens sperantes in se.",
+      "verificado": true,
+      "observacao": ""
+    },
+    {
+      "id": "a16",
+      "onde": "divergências / leitura 'Bom para socorrer' e balanço",
+      "tipo": "parafrase",
+      "fonte": "f5",
+      "afirmacao": "Calvino: o profeta diz que Deus é bom e acrescenta que está pronto a socorrer; também trata 'Deus é bom' como resposta à objeção de severidade. O editor: o objetivo não é afirmar em geral que Deus é bom, mas que é bom para auxílio no dia da aflição; versões que dividem em duas frases estão erradas.",
+      "trecho_fonte": "He sets before us what God is, that he is good; and then adds, that he is prepared to bring help. [...] First, by saying that God is good, he turns aside whatever might be objected on the ground of extreme severity. [...] This is no doubt the right view. The object here is not to assert generally that God is good, but that he is good for aid and help in the day of distress. The versions then both of Newcome and Henderson are faulty; for they divide into two clauses what is one in the original",
+      "verificado": true,
+      "observacao": "As versões de Newcome e Henderson não foram consultadas; o estudo só relata a crítica do editor."
+    },
+    {
+      "id": "a17",
+      "onde": "autores / Spurgeon / primeiro parágrafo",
+      "tipo": "parafrase",
+      "fonte": "f6",
+      "afirmacao": "Spurgeon compara o capítulo a um rio que ferve perto da catarata.",
+      "trecho_fonte": "It is a very terrible one; it is like the rushing of a mighty river when it is nearing a cataract. It boils, and seethes, and flows with overwhelming force, bearing everything before it",
+      "verificado": true,
+      "observacao": ""
+    },
+    {
+      "id": "a18",
+      "onde": "autores / Spurgeon / citação em bloco",
+      "tipo": "literal",
+      "fonte": "f6",
+      "afirmacao": "O verso como ilha verde no meio da enchente.",
+      "trecho_fonte": "yet, right in the middle of the surging flood stands out, like a green island, this most cheering, comforting, and delightful text.",
+      "verificado": true,
+      "observacao": "Tradução nossa."
+    },
+    {
+      "id": "a19",
+      "onde": "autores / Spurgeon / segundo parágrafo; divergências / primeira leitura",
+      "tipo": "parafrase",
+      "fonte": "f6",
+      "afirmacao": "Três partes: Deus em si mesmo, o que Deus é para nós, Deus conosco; a angústia é só um dia; os conhecidos são os que confiam, não os perfeitos; conhecer inclui comunhão.",
+      "trecho_fonte": "First, let us think of God himself: “The Lord is good.” Then let our minds ponder a little upon what God is to us: “a strong hold in the day of trouble.” And then we will change the theme a little, and speak of God with us: “He knoweth them that trust in him.” [...] Remember that it is only a day; it is not a week, nor a month [...] “He knoweth them that trust in him;” — not those that are perfect [...] this word “know” here means loving communion.",
+      "verificado": true,
+      "observacao": ""
+    },
+    {
+      "id": "a20",
+      "onde": "autores / Lopes / cabeçalho (dados da obra)",
+      "tipo": "parafrase",
+      "fonte": "f7",
+      "afirmacao": "Obra: Naum e Sofonias: justiça e graça, Comentários Expositivos Hagnos, Editora Hagnos, 2019.",
+      "trecho_fonte": "Naum e Sofonias: Justiça e graça. Hernandes Dias Lopes. Editora Hagnos, Jul 31, 2019. 140 pages. ISBN 9788577422531 (Google Livros); Naum e Sofonias (Comentários Expositivos Hagnos), Editora Hagnos, 2019, ISBN 9788577422524, 140 páginas (Logos)",
+      "verificado": true,
+      "observacao": "Resumo dos campos das duas fichas, não transcrição corrida."
+    },
+    {
+      "id": "s01",
+      "onde": "contexto, texto, conexões, balanço, onde se encontram",
+      "tipo": "sintese",
+      "fonte": null,
+      "afirmacao": "Leitura do verso no contexto de Na 1:2-8; observação sobre 'fortaleza' na BLIVRE (1:7; 3:9; 3:11; 3:12; 3:14); classificação das quatro conexões; balanço da divergência; comparação entre os três autores.",
+      "trecho_fonte": "",
+      "verificado": true,
+      "observacao": "Análise do próprio estudo, apoiada no texto bíblico obtido pelo script. As coincidências de palavras valem para a tradução; o hebraico não foi consultado."
+    }
+  ],
+  "nao_verificado": [
+    {
+      "o_que": "Números de página da edição impressa do comentário de Lopes para o trecho sobre Na 1.7",
+      "motivo": "Nenhuma visualização paginada e autorizada do capítulo 2 estava acessível. O Google Livros mostra os trechos sob o rótulo 'Página' sem número e com 'Sem visualização disponível para esta página'; onde mostra número (sumário como 'Página 23'; um trecho da introdução como 'Página 33'), é a numeração da edição digital, não conferida com o impresso.",
+      "decisao": "Nenhuma página é informada. O estudo traz um aviso na seção de autores e a mensagem de entrega declara a limitação."
+    },
+    {
+      "o_que": "O restante do capítulo 2 do comentário de Lopes (desenvolvimento das três verdades, ilustrações, notas de rodapé, inclusive a nota 20 sobre Spurgeon)",
+      "motivo": "Obra paga; a amostra autorizada termina na introdução e a busca interna só exibe trechos cortados.",
+      "decisao": "Citadas apenas frases completas visíveis nos trechos; a lacuna é declarada no bloco do autor e na nota de método."
+    },
+    {
+      "o_que": "Cópias integrais do livro em sites de terceiros (PDFs e folheadores) que apareceram nos resultados de busca",
+      "motivo": "Sem sinal de autorização da editora; a skill manda não contornar limitação de acesso e não tratar resultado de busca como leitura.",
+      "decisao": "Não foram abertas nem usadas; nada que só constasse nelas entrou no estudo. Não são listadas nem vinculadas."
+    },
+    {
+      "o_que": "Texto hebraico de Naum 1:7 e dos versos do capítulo 3 com 'fortaleza'",
+      "motivo": "Não consultado nesta sessão.",
+      "decisao": "A observação sobre a repetição da palavra é declarada como válida só para a tradução; a divergência sobre a divisão do verso fica em aberto."
+    },
+    {
+      "o_que": "Ano da tradução inglesa de Calvino por John Owen",
+      "motivo": "A folha de rosto aberta no CCEL não mostra o ano.",
+      "decisao": "Ano omitido; a lista de fontes diz que não foi confirmado."
+    },
+    {
+      "o_que": "Volume e número do sermão 'The Stronghold' de Spurgeon",
+      "motivo": "A leitura direta da página mostrou só a data (January 11, 1883); um resultado de busca indicava vol. 44, n. 2555, e uma extração automática da mesma página devolveu vol. 57, n. 3251.",
+      "decisao": "Volume e número omitidos; só a data lida diretamente é informada."
+    },
+    {
+      "o_que": "Origem da frase que Lopes atribui a Spurgeon ('tudo é calmo neste versículo...')",
+      "motivo": "A nota de rodapé 20 não é exibida; no sermão lido a frase não foi encontrada com essas palavras (a busca pela palavra 'calm' foi feita por extração automática, não por leitura linha a linha).",
+      "decisao": "O estudo diz que a ideia está no sermão e que a frase pode vir de outra obra, sem afirmar qual."
+    },
+    {
+      "o_que": "Datas históricas (630, 663 e 612 a.C.)",
+      "motivo": "Lidas apenas nos textos de Lopes.",
+      "decisao": "Apresentadas como datas dadas pelo autor, numa camada 'Aprofundar', com a ressalva de que não foram conferidas em fonte independente."
+    },
+    {
+      "o_que": "Total de páginas do livro",
+      "motivo": "As fichas abertas (Google Livros e Logos) dizem 140; o registro técnico do e-book no Google indica 117; outros catálogos, vistos só em resultados de busca, indicam 139, 144 e 183.",
+      "decisao": "O estudo menciona apenas que as duas fichas abertas registram 140 páginas."
+    }
+  ]
+}
