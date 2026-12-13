@@ -104,13 +104,13 @@ python scripts/bible_lookup.py "Sl 23" --format html       # bloco pronto para o
 python scripts/bible_lookup.py --buscar "adoção"           # busca por palavra
 python scripts/build_study.py estudo.conteudo.html -o estudo.html
 python scripts/validate_study.py estudo.html --evidencias estudo.evidencias.json
-node scripts/check_render.mjs estudo.html --out capturas/
+node scripts/check_render.mjs estudo.html --out capturas/   # página inteira + recortes por seção e figura
 ```
 
 ## Limitações conhecidas
 
 - **A qualidade da pesquisa depende das fontes públicas disponíveis.** Livros modernos pagos não são consultados; a skill usa o que os autores publicaram abertamente e declara a diferença.
-- **Bíblia Livre** é uma tradução em andamento, com linguagem formal ("vós"). A edição incluída segue o texto crítico no Novo Testamento. Outras traduções só aparecem em comparações pontuais.
+- **Bíblia Livre** é uma tradução em andamento, com linguagem formal ("vós"). A edição incluída segue o texto crítico no Novo Testamento. Outras traduções só aparecem em comparações pontuais. Alguns versos terminam sem pontuação no próprio original (At 2:38, 2Cr 28:9 e outros); o script emite ALERTA e a skill manda conferir em outra tradução.
 - **Dados de línguas originais** (contagens, análise de verbos) dependem de a sessão conseguir baixar bases abertas; sem isso, o estudo não traz números.
 - **Acessibilidade** foi testada por automação em Chromium (teclado, toque, sem JavaScript, movimento reduzido). Não houve teste com leitores de tela reais nem em Safari ou Firefox.
 - **O validador confere coerência, não verdade.** Ele garante que toda citação tem fonte e trecho registrados; a fidelidade do trecho depende de o Claude ter lido a fonte, o que o fluxo exige e o registro documenta.
