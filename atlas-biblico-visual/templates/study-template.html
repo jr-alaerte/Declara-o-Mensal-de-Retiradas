@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><!--ATLAS:TITLE-->[[Título do estudo]]<!--/ATLAS:TITLE--></title>
+<meta name="description" content="[[ATLAS:DESCRIPTION]]">
+<meta name="generator" content="Atlas Bíblico Visual">
+<style>
+/* ==========================================================================
+   ATLAS BÍBLICO VISUAL — sistema visual (não remova; ajuste só as variáveis)
+   Documentação: references/visual-design-system.md
+   ========================================================================== */
+:root{
+  --marfim:#F6F0E2; --papel:#FBF7EC; --areia:#E6D9BD; --areia-2:#D6C49C; --linha:#CBBD9C;
+  --terracota:#B5573A; --terracota-escura:#8F3F26;
+  --dourado:#B08A3E; --dourado-escuro:#765818;
+  --petroleo:#1F5C5B; --petroleo-escuro:#154443; --petroleo-claro:#CFE0DC;
+  --grafite:#2A2A2D; --grafite-2:#55524C; --grafite-3:#7A766C;
+  --destaque:var(--terracota); --destaque-escuro:var(--terracota-escura);
+  --f-titulo:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","URW Palladio L",P052,Georgia,serif;
+  --f-texto:Charter,"Bitstream Charter","Sitka Text",Cambria,"Noto Serif",Georgia,serif;
+  --f-ui:"Avenir Next","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Roboto,Arial,sans-serif;
+  --col:43rem; --larga:62rem; --raio:10px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--marfim);color:var(--grafite);font:400 1.125rem/1.68 var(--f-texto);
+  text-rendering:optimizeLegibility;overflow-wrap:break-word}
+img,svg{max-width:100%;height:auto}
+a{color:var(--petroleo);text-decoration-thickness:1px;text-underline-offset:.18em}
+a:hover{color:var(--petroleo-escuro)}
+:focus-visible{outline:3px solid var(--petroleo);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:0;background:var(--grafite);color:var(--papel);padding:.6rem 1rem;z-index:99}
+.skip:focus{left:.5rem;top:.5rem}
+h1,h2,h3,h4{font-family:var(--f-titulo);font-weight:600;line-height:1.14;margin:0;letter-spacing:-.005em;text-wrap:balance}
+p{margin:0 0 1.05em}
+.ui,button,summary,figcaption,nav,.rotulo,.tipo,.eyebrow{font-family:var(--f-ui)}
+button{font:inherit;font-family:var(--f-ui);cursor:pointer;color:inherit}
+
+/* ---- Barra superior ---- */
+.topbar{position:sticky;top:0;z-index:40;background:rgba(246,240,226,.94);backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--linha)}
+.topbar-in{display:flex;align-items:center;gap:.75rem;max-width:84rem;margin:0 auto;padding:.5rem 1rem;min-height:3.25rem}
+.marca{display:flex;align-items:center;gap:.55rem;min-width:0;flex:1;text-decoration:none;color:var(--grafite)}
+.marca svg{flex:none;width:1.75rem;height:1.75rem}
+.marca b{font:600 .72rem/1.2 var(--f-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--grafite-2);white-space:nowrap}
+.marca span{font:600 .98rem/1.2 var(--f-titulo);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acoes{display:flex;gap:.4rem;flex:none}
+.btn{font-size:.8rem;font-weight:600;letter-spacing:.02em;background:transparent;border:1px solid var(--linha);
+  border-radius:999px;padding:.42rem .85rem;min-height:2.4rem;color:var(--grafite)}
+.btn:hover{background:var(--areia)}
+.btn[aria-pressed="true"]{background:var(--petroleo);border-color:var(--petroleo);color:var(--papel)}
+@media (max-width:34rem){.marca span{display:none}.marca b{font-size:.66rem}.btn{padding:.42rem .7rem}}
+.progresso{height:3px;background:transparent}
+.progresso i{display:block;height:100%;width:0;background:var(--destaque);transition:width .1s linear}
+html:not(.js) .so-js{display:none}
+
+/* ---- Estrutura ---- */
+.atlas{max-width:84rem;margin:0 auto;display:block}
+main{display:block;padding:0 1.15rem 4rem}
+.indice{display:none}
+.indice h2{font:600 .7rem/1 var(--f-ui);letter-spacing:.16em;text-transform:uppercase;color:var(--grafite-2);margin:0 0 .9rem}
+.indice ol{list-style:none;margin:0;padding:0;counter-reset:ind}
+.indice li{counter-increment:ind}
+.indice a{display:flex;gap:.6rem;align-items:baseline;padding:.42rem .5rem .42rem .25rem;border-left:2px solid var(--linha);
+  font:500 .86rem/1.3 var(--f-ui);color:var(--grafite-2);text-decoration:none}
+.indice a::before{content:counter(ind,upper-roman);font:600 .68rem/1 var(--f-titulo);color:var(--dourado-escuro);min-width:1.6rem;text-align:right}
+.indice a:hover{color:var(--grafite)}
+.indice a[aria-current="true"]{border-left-color:var(--destaque);color:var(--grafite);font-weight:700}
+.indice .btn{margin-top:1.1rem;width:100%}
+html.menu-aberto .indice{display:block;position:fixed;inset:3.3rem 0 0 0;z-index:35;background:var(--marfim);padding:1.4rem 1.4rem 3rem;overflow:auto}
+@media (min-width:72rem){
+  .atlas{display:grid;grid-template-columns:15.5rem minmax(0,1fr);gap:1rem}
+  .indice{display:block;position:sticky;top:4.2rem;align-self:start;max-height:calc(100vh - 5rem);overflow:auto;padding:2.2rem 0 2rem 1.4rem}
+  #btn-menu{display:none}
+  html.menu-aberto .indice{position:sticky;inset:auto;top:4.2rem;padding:2.2rem 0 2rem 1.4rem;background:none}
+}
+
+/* ---- Abertura ---- */
+.hero{max-width:var(--larga);margin:0 auto;padding:2.6rem 0 1rem}
+.passagem{font:700 .76rem/1 var(--f-ui);letter-spacing:.2em;text-transform:uppercase;color:var(--destaque-escuro);margin:0 0 1rem;
+  display:flex;align-items:center;gap:.7rem}
+.passagem::after{content:"";height:1px;flex:1;background:var(--linha)}
+.hero h1{font-size:clamp(2.2rem,6.2vw,4.1rem);letter-spacing:-.018em;max-width:16ch}
+.hero .sub{font:400 clamp(1.12rem,2.3vw,1.4rem)/1.45 var(--f-texto);color:var(--grafite-2);max-width:38rem;margin:1rem 0 1.6rem}
+.sintese{max-width:var(--col);margin:1.8rem auto 0;padding:1.3rem 1.4rem 1.1rem;background:var(--papel);border:1px solid var(--linha);
+  border-left:4px solid var(--destaque);border-radius:var(--raio)}
+.sintese h2{font:700 .72rem/1 var(--f-ui);letter-spacing:.16em;text-transform:uppercase;color:var(--destaque-escuro);margin-bottom:.8rem}
+.sintese p:last-child,.sintese ul:last-child{margin-bottom:0}
+.sintese ul{margin:0;padding-left:1.1rem}
+.sintese li{margin:.3rem 0}
+
+/* ---- Blocos ---- */
+.bloco{max-width:var(--col);margin:0 auto;padding:3.6rem 0 .5rem}
+.eyebrow{display:flex;align-items:center;gap:.7rem;font:700 .72rem/1 var(--f-ui);letter-spacing:.18em;text-transform:uppercase;
+  color:var(--grafite-2);margin:0 0 .9rem}
+.eyebrow b{font:600 .95rem/1 var(--f-titulo);color:var(--dourado-escuro);letter-spacing:.04em}
+.eyebrow::after{content:"";height:1px;flex:1;background:var(--linha)}
+.bloco>h2{font-size:clamp(1.7rem,4.2vw,2.5rem);margin-bottom:.9rem}
+.gist{font:400 1.2rem/1.5 var(--f-texto);color:var(--grafite);margin:0 0 1.5rem;padding-left:1rem;border-left:3px solid var(--dourado)}
+.corpo>:last-child{margin-bottom:0}
+.corpo h3{font-size:1.4rem;margin:2rem 0 .6rem}
+.corpo h4{font-size:1.08rem;margin:1.2rem 0 .35rem}
+.corpo ul,.corpo ol{padding-left:1.25rem;margin:0 0 1.05em}
+.corpo li{margin:.3rem 0}
+strong{font-weight:650}
+.larga{width:min(var(--larga),100vw - 2.3rem);margin-left:50%;transform:translateX(-50%)}
+.hero .fig{width:100%;margin-left:0;margin-right:0}
+@media (min-width:72rem){.larga{width:min(var(--larga),100vw - 20rem)}}
+
+/* ---- Movimentos ---- */
+.movimento{margin:2.6rem 0 0;padding-top:1.6rem;border-top:1px solid var(--linha)}
+.movimento:first-child{margin-top:.6rem}
+.movimento>header{display:grid;grid-template-columns:auto 1fr;column-gap:.9rem;align-items:start;margin-bottom:1rem}
+.mov-num{grid-row:span 3;display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:50%;
+  background:var(--destaque);color:var(--papel);font:700 1.05rem/1 var(--f-titulo);margin-top:.1rem}
+.mov-versos{font:700 .72rem/1.2 var(--f-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--grafite-2);margin:0 0 .3rem}
+.movimento h3{font-size:clamp(1.35rem,3.2vw,1.75rem);margin:0 0 .45rem}
+.mov-ideia{font:400 1.08rem/1.5 var(--f-texto);color:var(--grafite-2);margin:0}
+
+/* ---- Figuras ---- */
+.fig{margin:1.6rem 0;padding:0}
+.fig .quadro{background:var(--papel);border:1px solid var(--linha);border-radius:var(--raio);overflow:hidden;line-height:0}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:.84rem;line-height:1.45;color:var(--grafite-2);margin-top:.6rem;padding:0 .2rem}
+.fig figcaption b{color:var(--grafite)}
+.rolavel{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.rolavel svg{min-width:38rem}
+/* utilitários para SVG (use classes, não cores fixas) */
+.f-marfim{fill:var(--marfim)}.f-grafite3{fill:var(--grafite-3)}.f-papel{fill:var(--papel)}.f-areia{fill:var(--areia)}.f-areia2{fill:var(--areia-2)}
+.f-terracota{fill:var(--terracota)}.f-terracota-e{fill:var(--terracota-escura)}.f-dourado{fill:var(--dourado)}
+.f-dourado-e{fill:var(--dourado-escuro)}.f-petroleo{fill:var(--petroleo)}.f-petroleo-e{fill:var(--petroleo-escuro)}
+.f-petroleo-c{fill:var(--petroleo-claro)}.f-grafite{fill:var(--grafite)}.f-grafite2{fill:var(--grafite-2)}.f-linha{fill:var(--linha)}.f-nada{fill:none}
+.l-grafite{stroke:var(--grafite)}.l-grafite2{stroke:var(--grafite-2)}.l-linha{stroke:var(--linha)}.l-terracota{stroke:var(--terracota)}
+.l-petroleo{stroke:var(--petroleo)}.l-dourado{stroke:var(--dourado)}.l-papel{stroke:var(--papel)}.l-areia2{stroke:var(--areia-2)}
+.tracejado{stroke-dasharray:6 6}.pontilhado{stroke-dasharray:1.5 6;stroke-linecap:round}
+svg text{font-family:var(--f-ui);fill:var(--grafite)}
+.sv-rot{font-weight:600;letter-spacing:.02em}
+.sv-cx{font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.sv-tit{font-family:var(--f-titulo);font-weight:600}
+.sv-nota{fill:var(--grafite-2)}
+.sv-claro{fill:var(--papel)}
+.sv-gr{font-family:"Gentium Plus","SBL Greek","Times New Roman",serif;font-style:normal}
+
+/* ---- Exploração (diagramas com detalhes) ---- */
+.alvo{cursor:pointer}
+.alvo .marca-alvo{transition:transform .2s ease,opacity .2s ease;transform-box:fill-box;transform-origin:center}
+.alvo:hover .marca-alvo{transform:scale(1.08)}
+.alvo.ativo .anel{opacity:1}
+.alvo .anel{opacity:0;transition:opacity .2s}
+.explora-chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0 .7rem}
+.chip{font-size:.8rem;font-weight:600;border:1px solid var(--linha);background:var(--papel);border-radius:999px;padding:.45rem .9rem;min-height:2.5rem;line-height:1.2;text-align:left}
+.chip:hover{background:var(--areia)}
+.chip[aria-selected="true"]{background:var(--grafite);border-color:var(--grafite);color:var(--papel)}
+.explora-painel{background:var(--papel);border:1px solid var(--linha);border-radius:var(--raio);padding:1.1rem 1.25rem .9rem}
+.explora-item h4{font-size:1.15rem;margin:0 0 .4rem}
+.explora-item p:last-child{margin-bottom:.2rem}
+.explora-item+.explora-item{margin-top:1rem;padding-top:1rem;border-top:1px dashed var(--linha)}
+html.js .explora-item:not(.ativo){display:none}
+html.js .explora-item.ativo{margin-top:0;padding-top:0;border-top:0}
+.explora-item .rotulo-item{font:700 .7rem/1 var(--f-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--destaque-escuro);margin:0 0 .5rem}
+
+/* ---- Camadas de aprofundamento ---- */
+details{margin:1.2rem 0}
+summary{cursor:pointer;list-style:none;font-weight:650;font-size:.92rem;display:flex;align-items:center;gap:.6rem;
+  padding:.75rem 1rem;border:1px solid var(--linha);border-radius:var(--raio);background:var(--papel);min-height:2.8rem}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";flex:none;display:grid;place-items:center;width:1.4rem;height:1.4rem;border-radius:50%;
+  background:var(--petroleo);color:var(--papel);font:700 1rem/1 var(--f-ui)}
+details[open]>summary::before{content:"–"}
+details[open]>summary{border-bottom-left-radius:0;border-bottom-right-radius:0;background:var(--areia)}
+summary:hover{background:var(--areia)}
+details>.dentro,details>ol.versos,details>p,details>ul{border:1px solid var(--linha);border-top:0;margin:0;padding:1.1rem 1.25rem;background:var(--papel)}
+details>:last-child{border-bottom-left-radius:var(--raio);border-bottom-right-radius:var(--raio)}
+details>.dentro>:last-child{margin-bottom:0}
+summary .sigla,summary small{font-weight:500;color:var(--grafite-2);font-size:.78rem;margin-left:auto;letter-spacing:.06em}
+ol.versos{list-style:none;font-size:1.08rem;line-height:1.75}
+ol.versos li{margin:0 0 .35rem;padding-left:2rem;position:relative;scroll-margin-top:6rem;border-radius:4px}
+ol.versos .num{position:absolute;left:0;top:.1em;font:700 .72rem/1.9 var(--f-ui);color:var(--destaque-escuro);width:1.5rem;text-align:right}
+ol.versos li.alvo-verso,ol.versos li:target{background:#F1E3B8;box-shadow:0 0 0 .35rem #F1E3B8}
+.nota-trad{font:400 .8rem/1.4 var(--f-ui);color:var(--grafite-2)}
+.salmo-titulo{font-style:italic;color:var(--grafite-2);border-bottom:0!important;padding-bottom:0!important}
+.credito{font:400 .76rem/1.5 var(--f-ui)!important;color:var(--grafite-2)}
+
+/* ---- Termos (toggletip) ---- */
+.termo{position:relative;display:inline}
+.termo>button{font:inherit;font-family:inherit;background:none;border:0;border-bottom:2px dotted var(--dourado);padding:0;color:inherit;cursor:help}
+.termo-nota{font:400 .86rem/1.5 var(--f-ui);color:var(--grafite-2)}
+html:not(.js) .termo-nota::before{content:" ("}html:not(.js) .termo-nota::after{content:")"}
+html.js .termo-nota{display:none;position:absolute;z-index:20;left:0;top:calc(100% + .4rem);width:min(21rem,82vw);
+  background:var(--grafite);color:var(--papel);padding:.8rem .95rem;border-radius:8px;box-shadow:0 8px 24px rgba(42,42,45,.25)}
+html.js .termo.aberto .termo-nota{display:block}
+.gr{font-family:"Gentium Plus","SBL Greek","Times New Roman",serif;font-style:normal;white-space:nowrap}
+
+/* ---- Autores e citações ---- */
+.linha-tempo{list-style:none;margin:1.4rem 0 2rem;padding:0;display:grid;gap:.2rem;font-family:var(--f-ui)}
+.linha-tempo li{position:relative;padding:.1rem 0 1rem 1.6rem;border-left:2px solid var(--linha);margin-left:.4rem}
+.linha-tempo li::before{content:"";position:absolute;left:-.48rem;top:.3rem;width:.8rem;height:.8rem;border-radius:50%;background:var(--dourado);border:2px solid var(--marfim)}
+.linha-tempo time{display:block;font:700 1.05rem/1.2 var(--f-titulo);color:var(--dourado-escuro)}
+.linha-tempo strong{display:block;font-size:.95rem}
+.linha-tempo span{display:block;font-size:.82rem;line-height:1.4;color:var(--grafite-2)}
+@media (min-width:46rem){
+  .linha-tempo{grid-auto-flow:column;grid-auto-columns:1fr;gap:0}
+  .linha-tempo li{border-left:0;border-top:2px solid var(--linha);margin:0;padding:1rem 1rem 0 0}
+  .linha-tempo li::before{left:0;top:-.48rem}
+}
+.autor{margin:2.2rem 0 0;padding-top:1.5rem;border-top:1px solid var(--linha)}
+.autor-era{font:700 .7rem/1.2 var(--f-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--dourado-escuro);margin:0 0 .35rem}
+.autor h3{font-size:1.6rem;margin:0 0 .25rem}
+.autor-obra{font:400 .9rem/1.45 var(--f-ui);color:var(--grafite-2);margin:0 0 1rem}
+.citacao{margin:1.3rem 0;padding:1.1rem 1.3rem;background:var(--papel);border-radius:var(--raio);border:1px solid var(--linha);position:relative}
+.citacao::before{content:"“";position:absolute;left:.8rem;top:-.35rem;font:700 3.2rem/1 var(--f-titulo);color:var(--dourado)}
+.citacao>p{font:400 1.18rem/1.55 var(--f-titulo);margin:.7rem 0 .7rem;font-style:italic}
+.citacao footer{font:400 .84rem/1.5 var(--f-ui);color:var(--grafite-2)}
+.citacao details{margin:.8rem 0 0}
+.citacao summary{font-size:.8rem;padding:.45rem .8rem;min-height:2.4rem}
+.tipo{display:inline-block;font:700 .66rem/1 var(--f-ui);letter-spacing:.08em;text-transform:uppercase;padding:.28rem .5rem;border-radius:4px;
+  background:var(--areia);color:var(--grafite);vertical-align:.12em;white-space:nowrap}
+.tipo-literal{background:var(--petroleo);color:var(--papel)}
+.tipo-parafrase{background:var(--petroleo-claro);color:var(--petroleo-escuro)}
+.tipo-sintese{background:var(--areia);color:var(--grafite)}
+.tipo-secundaria{background:#F1E3B8;color:#5C4410}
+.tipo-fornecido{background:var(--grafite);color:var(--papel)}
+.tipo-pesquisa{background:var(--petroleo-claro);color:var(--petroleo-escuro)}
+a.ref{font:700 .68rem/1 var(--f-ui);text-decoration:none;display:inline-grid;place-items:center;min-width:1.25rem;height:1.25rem;padding:0 .25rem;
+  border-radius:999px;border:1px solid var(--petroleo);color:var(--petroleo);vertical-align:.3em;margin:0 .12em}
+a.ref:hover,a.ref[aria-expanded="true"]{background:var(--petroleo);color:var(--papel)}
+.ref-pop{position:absolute;z-index:50;width:min(24rem,calc(100vw - 1.5rem));background:var(--grafite);color:var(--papel);
+  padding:1rem 1.1rem;border-radius:10px;font:400 .86rem/1.5 var(--f-ui);box-shadow:0 12px 32px rgba(42,42,45,.3)}
+.ref-pop a{color:#F1D9A0}
+.ref-pop .fonte-classe{background:rgba(255,255,255,.14);color:var(--papel)}
+.ref-pop .fechar{position:absolute;right:.4rem;top:.3rem;background:none;border:0;color:var(--papel);font-size:1.2rem;min-width:2.2rem;min-height:2.2rem}
+.ref-pop .fonte-uso{color:#D9D2C0}
+
+/* ---- Conexões ---- */
+.legenda{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;font:500 .82rem/1.3 var(--f-ui);color:var(--grafite-2);margin:1rem 0;padding:0;list-style:none}
+.legenda li{display:flex;align-items:center;gap:.5rem}
+.legenda svg{width:2.2rem;height:.8rem;flex:none}
+.con-tipo{font:700 .68rem/1 var(--f-ui);letter-spacing:.1em;text-transform:uppercase}
+.con-citacao{color:var(--terracota-escura)}.con-alusao{color:var(--petroleo)}.con-paralelo{color:var(--dourado-escuro)}
+
+/* ---- Divergências ---- */
+.leituras{display:grid;gap:1rem;margin:1.4rem 0}
+@media (min-width:44rem){.leituras{grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}}
+.leitura{background:var(--papel);border:1px solid var(--linha);border-top:4px solid var(--petroleo);border-radius:var(--raio);padding:1.1rem 1.2rem}
+.leitura:nth-child(2){border-top-color:var(--terracota)}.leitura:nth-child(3){border-top-color:var(--dourado)}
+.leitura h4{font-size:1.18rem;margin:0 0 .3rem}
+.leitura .quem{font:600 .8rem/1.4 var(--f-ui);color:var(--grafite-2);margin:0 0 .7rem}
+.leitura p,.leitura li{font-size:1rem;line-height:1.55}
+.leitura ul{padding-left:1.1rem;margin:0}
+.balanco{background:var(--areia);border-radius:var(--raio);padding:1rem 1.2rem;font-size:1.02rem}
+.balanco b:first-child{font:700 .72rem/1 var(--f-ui);letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:.5rem;color:var(--grafite-2)}
+
+/* ---- Aplicação ---- */
+.perguntas{list-style:none;counter-reset:q;padding:0!important;margin:1.2rem 0 0}
+.perguntas li{counter-increment:q;position:relative;padding:.8rem 0 .8rem 2.8rem;border-top:1px solid var(--linha);margin:0}
+.perguntas li::before{content:counter(q);position:absolute;left:0;top:.75rem;width:1.9rem;height:1.9rem;border-radius:50%;border:1.5px solid var(--dourado);
+  display:grid;place-items:center;font:700 .85rem/1 var(--f-titulo);color:var(--dourado-escuro)}
+
+/* ---- Tabelas e gráfico simples ---- */
+table{border-collapse:collapse;width:100%;font:400 .9rem/1.4 var(--f-ui);margin:0}
+th,td{text-align:left;padding:.45rem .6rem;border-bottom:1px solid var(--linha)}
+th{font-weight:700;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--grafite-2)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.barra{cursor:default}.barra:hover rect,.barra:focus rect{opacity:.8}
+.dica{position:fixed;z-index:60;pointer-events:none;background:var(--grafite);color:var(--papel);font:600 .8rem/1.3 var(--f-ui);padding:.4rem .6rem;border-radius:6px;display:none}
+
+/* ---- Fontes ---- */
+ol.fontes{list-style:none;counter-reset:f;padding:0!important;margin:1.2rem 0}
+ol.fontes>li{counter-increment:f;position:relative;padding:.95rem 0 .95rem 2.6rem;border-top:1px solid var(--linha);margin:0;
+  font:400 .95rem/1.55 var(--f-ui);scroll-margin-top:5rem}
+ol.fontes>li::before{content:counter(f);position:absolute;left:0;top:1rem;min-width:1.6rem;height:1.6rem;border-radius:999px;border:1px solid var(--petroleo);
+  color:var(--petroleo);display:grid;place-items:center;font:700 .75rem/1 var(--f-ui)}
+ol.fontes>li:target{background:#F1E3B8;box-shadow:0 0 0 .5rem #F1E3B8}
+.fonte-classe{display:inline-block;font:700 .64rem/1 var(--f-ui);letter-spacing:.1em;text-transform:uppercase;padding:.26rem .45rem;border-radius:4px;
+  background:var(--areia);color:var(--grafite);margin-right:.35rem;vertical-align:.1em}
+.fonte-uso{display:block;color:var(--grafite-2);font-size:.86rem;margin-top:.2rem}
+.metodo .dentro{font:400 .92rem/1.6 var(--f-ui)}
+.aviso{font:400 .9rem/1.55 var(--f-ui);background:#F1E3B8;border-radius:var(--raio);padding:.9rem 1.1rem;color:#4A3708}
+.rodape{max-width:var(--col);margin:3.5rem auto 0;padding:1.4rem 0 0;border-top:1px solid var(--linha);font:400 .8rem/1.6 var(--f-ui);color:var(--grafite-2)}
+
+/* ---- Modo panorama ---- */
+.faixa-panorama{display:none;max-width:var(--col);margin:1.2rem auto 0;font:500 .86rem/1.4 var(--f-ui);background:var(--petroleo);color:var(--papel);
+  padding:.7rem 1rem;border-radius:var(--raio)}
+html.panorama .faixa-panorama{display:block}
+html.panorama .corpo>:not(.essencial),html.panorama .movimento>:not(header):not(.essencial){display:none}
+html.panorama .bloco{padding-top:2.2rem}
+html.panorama .movimento{margin-top:1.2rem;padding-top:1.1rem}
+
+/* ---- Movimento e impressão ---- */
+html.js .revela{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+html.js .revela.visto{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html.js .revela{opacity:1;transform:none}
+}
+@media (max-width:30rem){
+  body{font-size:1.06rem}
+  .marca b{display:none}
+  .btn{padding:.42rem .7rem}
+  .movimento>header{grid-template-columns:1fr}.mov-num{grid-row:auto;margin-bottom:.6rem}
+}
+@media print{
+  .topbar,.indice,.explora-chips,.faixa-panorama,.skip,.ref-pop{display:none!important}
+  body{background:#fff;font-size:11pt}
+  .atlas{display:block}main{padding:0}
+  html.js .explora-item:not(.ativo){display:block}
+  html.js .revela{opacity:1;transform:none}
+  html.panorama .corpo>*,html.panorama .movimento>*{display:revert}
+  .bloco,.movimento,.autor{break-inside:auto}.fig,.citacao,.leitura,.explora-item{break-inside:avoid}
+  ol.fontes a[href^="http"]::after{content:" <" attr(href) ">";font-size:8pt;word-break:break-all}
+  a.ref{border:0;vertical-align:super;font-size:7pt}
+  .larga{width:100%;margin-left:0;transform:none}
+  /* camadas fechadas também saem no papel (o script as abre em beforeprint; isto cobre a geração de PDF sem esse evento) */
+  details::details-content{content-visibility:visible!important;display:block!important}
+  details>summary{list-style:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="marca" href="#topo" aria-label="Atlas Bíblico Visual — voltar ao início">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="none" stroke="#2A2A2D" stroke-width="1.2"/><circle cx="16" cy="16" r="10.5" fill="none" stroke="#CBBD9C" stroke-width="1"/><path d="M16 3.5 18.6 16 16 28.5 13.4 16Z" fill="#B5573A"/><path d="M3.5 16 16 13.4 28.5 16 16 18.6Z" fill="#1F5C5B"/><circle cx="16" cy="16" r="1.8" fill="#F6F0E2"/></svg>
+      <b>Atlas Bíblico</b><span id="marca-titulo"></span>
+    </a>
+    <div class="acoes so-js">
+      <button class="btn" id="btn-modo" type="button" aria-pressed="false" title="Mostrar só o essencial de cada seção">Panorama</button>
+      <button class="btn" id="btn-menu" type="button" aria-expanded="false" aria-controls="indice">Seções</button>
+      <button class="btn" id="btn-imprimir" type="button" title="Imprimir ou salvar em PDF">Imprimir</button>
+    </div>
+  </div>
+  <div class="progresso" aria-hidden="true"><i id="progresso"></i></div>
+</header>
+<div class="atlas" id="topo">
+<nav class="indice" id="indice" aria-label="Seções do estudo"></nav>
+<main id="conteudo">
+<!--ATLAS:CONTENT-->
+
+<!-- ======================================================================
+  ESQUELETO DE CONTEÚDO — substitua tudo entre os marcadores ATLAS:CONTENT.
+  Regras rápidas (detalhes em references/study-composition.md):
+  • Cada <section class="bloco"> precisa de id e data-nav (rótulo do índice).
+  • .gist = a frase que sustenta a seção sozinha (aparece no modo Panorama).
+  • Tudo dentro de .corpo some no Panorama, exceto o que tiver class="essencial".
+  • Blocos são opcionais: remova os que o conteúdo não justificar.
+  • Marcadores [[...]] são lacunas: o validador reprova o estudo se sobrar algum.
+====================================================================== -->
+
+<header class="hero">
+  <p class="passagem">[[Referência ou tema · gênero]]</p>
+  <h1>[[Título específico e fiel ao conteúdo]]</h1>
+  <p class="sub">[[Subtítulo: a pergunta central que o estudo responde.]]</p>
+  <figure class="fig revela">
+    <div class="quadro">
+      <!-- Ilustração conceitual original em SVG: use role="img" + <title> + <desc>. -->
+      <svg viewBox="0 0 960 420" role="img" aria-labelledby="hero-t hero-d">
+        <title id="hero-t">[[Título curto da ilustração]]</title>
+        <desc id="hero-d">[[Descrição do que a ilustração mostra e ensina.]]</desc>
+        <rect class="f-papel" width="960" height="420"/>
+      </svg>
+    </div>
+    <figcaption><b>[[O que observar]]</b> [[Como a imagem resume a passagem.]] Representação artística, sem pretensão de retrato histórico.</figcaption>
+  </figure>
+  <div class="sintese">
+    <h2>Em poucas linhas</h2>
+    <p>[[Dois ou três períodos que bastam para entender a mensagem central.]]</p>
+  </div>
+  <!-- Gere este bloco com: python scripts/bible_lookup.py "Referência" --format html -->
+  <details class="escritura">
+    <summary>Ler o texto · [[Referência]] <span class="sigla">[[SIGLA]]</span></summary>
+    <ol class="versos"><li id="v-xx-1-1"><span class="num">1</span> [[Texto do versículo]]</li></ol>
+    <p class="credito">[[Crédito e licença da tradução]]</p>
+  </details>
+</header>
+
+<p class="faixa-panorama">Modo panorama: só o essencial de cada seção. Use o botão “Panorama” para voltar ao estudo completo.</p>
+
+<section class="bloco" id="contexto" data-nav="Contexto">
+  <p class="eyebrow"><b>I</b> Contexto</p>
+  <h2>[[Título da seção]]</h2>
+  <p class="gist">[[A frase que sustenta a seção.]]</p>
+  <div class="corpo">
+    <p>[[Cenário histórico, literário e teológico necessário — só o que muda a leitura.]]</p>
+    <details class="aprofundar">
+      <summary>Aprofundar: [[assunto]]</summary>
+      <div class="dentro"><p>[[Camada opcional para o leitor avançado.]]</p></div>
+    </details>
+  </div>
+</section>
+
+<section class="bloco" id="texto" data-nav="O que o texto ensina">
+  <p class="eyebrow"><b>II</b> O que o texto ensina</p>
+  <h2>[[Título]]</h2>
+  <p class="gist">[[Frase-síntese do argumento.]]</p>
+  <div class="corpo">
+    <article class="movimento essencial" id="mov-1">
+      <header>
+        <span class="mov-num" aria-hidden="true">1</span>
+        <p class="mov-versos">[[vv. x–y]]</p>
+        <h3>[[Ideia principal do movimento]]</h3>
+        <p class="mov-ideia">[[Uma frase acessível.]]</p>
+      </header>
+      <!-- Diagrama explorável: cada .alvo aponta para um .explora-item pelo id -->
+      <div class="explora" data-explora>
+        <figure class="fig">
+          <div class="quadro">
+            <svg viewBox="0 0 720 300" role="img" aria-labelledby="d1-t d1-d">
+              <title id="d1-t">[[Título do diagrama]]</title><desc id="d1-d">[[Descrição]]</desc>
+              <rect class="f-papel" width="720" height="300"/>
+              <g class="alvo" data-alvo="d1-a"><circle class="f-terracota marca-alvo" cx="180" cy="150" r="26"/><text class="sv-rot sv-claro" x="180" y="155" text-anchor="middle">1</text></g>
+              <g class="alvo" data-alvo="d1-b"><circle class="f-petroleo marca-alvo" cx="540" cy="150" r="26"/><text class="sv-rot sv-claro" x="540" y="155" text-anchor="middle">2</text></g>
+            </svg>
+          </div>
+          <figcaption>[[Legenda: o que o diagrama ensina.]] Toque nos pontos ou use os botões abaixo.</figcaption>
+        </figure>
+        <div class="explora-painel">
+          <article class="explora-item" id="d1-a" data-rotulo="[[1 · Rótulo curto]]"><h4>[[Título]]</h4><p>[[Detalhe]]</p></article>
+          <article class="explora-item" id="d1-b" data-rotulo="[[2 · Rótulo curto]]"><h4>[[Título]]</h4><p>[[Detalhe]]</p></article>
+        </div>
+      </div>
+      <p>[[Explicação em parágrafos curtos. Termo original só quando acrescenta:
+        <span class="termo"><button type="button" aria-expanded="false"><span class="gr" lang="grc">λόγος</span></button><span class="termo-nota" role="note">[[transliteração, sentido e por que importa aqui]]</span></span>.]]</p>
+    </article>
+  </div>
+</section>
+
+<section class="bloco" id="autores" data-nav="O olhar dos grandes autores">
+  <p class="eyebrow"><b>III</b> O olhar dos grandes autores</p>
+  <h2>[[Título]]</h2>
+  <p class="gist">[[O que esses autores acrescentam à leitura do texto.]]</p>
+  <div class="corpo">
+    <ol class="linha-tempo essencial">
+      <li><time datetime="1540">1540</time><strong>[[Autor]]</strong><span>[[Obra · contribuição em poucas palavras]]</span></li>
+    </ol>
+    <article class="autor">
+      <header>
+        <p class="autor-era">[[Período · anos de vida]]</p>
+        <h3>[[Nome do autor]]</h3>
+        <p class="autor-obra"><cite>[[Obra]]</cite> ([[ano]]), [[capítulo/seção]]</p>
+      </header>
+      <p>[[O que o autor defende, em linguagem atual, ligado ao texto.]] <span class="tipo tipo-parafrase">paráfrase</span><a class="ref" href="#f2" aria-label="Fonte 2">2</a></p>
+      <blockquote class="citacao" data-tipo="literal" data-fonte="f2" data-traducao="propria">
+        <p>[[Trecho curto, verificado no original.]]</p>
+        <footer>[[Autor]], <cite>[[Obra]]</cite>, [[localização]] <a class="ref" href="#f2" aria-label="Fonte 2">2</a> <span class="tipo tipo-literal">citação literal · tradução nossa</span></footer>
+        <details class="original"><summary>Texto consultado ([[idioma]])</summary><p lang="en">[[Trecho exatamente como está na fonte.]]</p></details>
+      </blockquote>
+    </article>
+  </div>
+</section>
+
+<section class="bloco" id="conexoes" data-nav="Conexões bíblicas">
+  <p class="eyebrow"><b>IV</b> Conexões bíblicas</p>
+  <h2>[[Título]]</h2>
+  <p class="gist">[[O que as conexões esclarecem.]]</p>
+  <div class="corpo">
+    <ul class="legenda essencial" aria-label="Tipos de conexão">
+      <li><svg viewBox="0 0 44 16" aria-hidden="true"><line class="l-terracota" x1="2" y1="8" x2="42" y2="8" stroke-width="3"/></svg>Citação explícita</li>
+      <li><svg viewBox="0 0 44 16" aria-hidden="true"><line class="l-petroleo tracejado" x1="2" y1="8" x2="42" y2="8" stroke-width="3"/></svg>Alusão plausível</li>
+      <li><svg viewBox="0 0 44 16" aria-hidden="true"><line class="l-dourado pontilhado" x1="2" y1="8" x2="42" y2="8" stroke-width="3.5"/></svg>Paralelo interpretativo</li>
+    </ul>
+    <p>[[Mapa explorável (mesma estrutura .explora) ou lista comentada. Em cada item: <span class="con-tipo con-alusao">alusão plausível</span> + por que a conexão ajuda.]]</p>
+  </div>
+</section>
+
+<section class="bloco" id="divergencias" data-nav="Divergências relevantes">
+  <p class="eyebrow"><b>V</b> Divergências relevantes</p>
+  <h2>[[Título: a pergunta em disputa]]</h2>
+  <p class="gist">[[Onde há acordo e onde há discordância real.]]</p>
+  <div class="corpo">
+    <div class="leituras">
+      <article class="leitura"><h4>[[Leitura A]]</h4><p class="quem">[[Quem sustenta — com fonte]] <a class="ref" href="#f2" aria-label="Fonte 2">2</a></p><p>[[Argumento.]]</p></article>
+      <article class="leitura"><h4>[[Leitura B]]</h4><p class="quem">[[Quem sustenta — com fonte]]</p><p>[[Argumento.]]</p></article>
+    </div>
+    <p class="balanco essencial"><b>Balanço</b>[[O que é comum, o que pesa mais no texto e por quê — sem simetria artificial.]]</p>
+  </div>
+</section>
+
+<section class="bloco" id="aplicacao" data-nav="Aplicação">
+  <p class="eyebrow"><b>VI</b> Aplicação</p>
+  <h2>[[Título]]</h2>
+  <p class="gist">[[A implicação pastoral que nasce do texto.]]</p>
+  <div class="corpo">
+    <p>[[Aplicação breve e concreta.]]</p>
+    <ol class="perguntas"><li>[[Pergunta para reflexão]]</li></ol>
+  </div>
+</section>
+
+<section class="bloco" id="fontes" data-nav="Fontes">
+  <p class="eyebrow"><b>VII</b> Fontes</p>
+  <h2>Fontes consultadas</h2>
+  <p class="gist">Tudo o que este estudo atribui a alguém pode ser conferido aqui.</p>
+  <div class="corpo">
+    <ol class="fontes essencial">
+      <li id="f1" data-classe="biblia"><span class="fonte-classe">Texto bíblico</span>[[Tradução, edição, licença]] <a href="https://example.org">[[link]]</a><span class="fonte-uso">Usada para: [[...]]</span></li>
+      <li id="f2" data-classe="primaria"><span class="fonte-classe">Fonte primária</span>[[Autor]]. <cite>[[Obra]]</cite>. [[Edição/tradutor, ano]]. [[Capítulo/seção]]. <a href="https://example.org">[[link]]</a><span class="fonte-uso">Usada para: [[...]] · Consultada em [[data]]</span></li>
+    </ol>
+    <details class="metodo">
+      <summary>Como este estudo foi verificado</summary>
+      <div class="dentro">
+        <p>[[O que foi conferido diretamente na fonte, o que veio de fonte secundária e o que não pôde ser verificado.]]</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!--/ATLAS:CONTENT-->
+<footer class="rodape">
+  <p>Estudo composto com o <strong>Atlas Bíblico Visual</strong>. Ilustrações e diagramas são originais e têm caráter artístico e didático: não pretendem retratar com exatidão histórica pessoas, lugares ou objetos. As sínteses analíticas são do próprio estudo e não devem ser atribuídas aos autores citados. Confira as fontes antes de citar.</p>
+</footer>
+</main>
+</div>
+<div class="dica" id="dica" role="status" aria-live="polite"></div>
+<script>
+/* Atlas Bíblico Visual — interações. Tudo é melhoria progressiva: sem JS o conteúdo permanece legível. */
+(function(){
+  var d=document,h=d.documentElement;h.classList.add('js');
+  var $=function(s,c){return (c||d).querySelector(s)},$$=function(s,c){return Array.prototype.slice.call((c||d).querySelectorAll(s))};
+  var semMov=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function rolar(el){el.scrollIntoView({behavior:semMov?'auto':'smooth',block:'start'})}
+
+  /* título na barra */
+  var h1=$('h1'),mt=$('#marca-titulo');if(h1&&mt)mt.textContent=h1.textContent.trim();
+
+  /* índice */
+  var nav=$('#indice'),secs=$$('section[data-nav][id]');
+  if(nav&&secs.length){
+    var html='<h2>Neste estudo</h2><ol>';
+    secs.forEach(function(s){html+='<li><a href="#'+s.id+'">'+s.getAttribute('data-nav')+'</a></li>'});
+    html+='</ol>';
+    if($$('main details').length)html+='<button class="btn" id="btn-abrir" type="button" aria-pressed="false">Abrir todos os aprofundamentos</button>';
+    nav.innerHTML=html;
+    var links=$$('a',nav),bm=$('#btn-menu');
+    function fecharMenu(){h.classList.remove('menu-aberto');if(bm)bm.setAttribute('aria-expanded','false')}
+    links.forEach(function(a){a.addEventListener('click',fecharMenu)});
+    if(bm)bm.addEventListener('click',function(){var on=h.classList.toggle('menu-aberto');bm.setAttribute('aria-expanded',on)});
+    d.addEventListener('keydown',function(e){if(e.key==='Escape')fecharMenu()});
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){
+        a.getAttribute('href')==='#'+e.target.id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')})}})},{rootMargin:'-20% 0px -70% 0px'});
+      secs.forEach(function(s){io.observe(s)});
+    }
+    var ba=$('#btn-abrir');
+    if(ba)ba.addEventListener('click',function(){var on=ba.getAttribute('aria-pressed')!=='true';ba.setAttribute('aria-pressed',on);
+      ba.textContent=on?'Recolher os aprofundamentos':'Abrir todos os aprofundamentos';$$('main details').forEach(function(x){x.open=on})});
+  }
+
+  /* progresso de leitura */
+  var pg=$('#progresso');
+  if(pg){var tick=false;window.addEventListener('scroll',function(){if(tick)return;tick=true;requestAnimationFrame(function(){
+    var t=h.scrollHeight-h.clientHeight;pg.style.width=(t>0?Math.min(100,h.scrollTop/t*100):0)+'%';tick=false})},{passive:true})}
+
+  /* panorama × completo */
+  var bmodo=$('#btn-modo');
+  if(bmodo)bmodo.addEventListener('click',function(){var on=h.classList.toggle('panorama');bmodo.setAttribute('aria-pressed',on);
+    bmodo.textContent=on?'Estudo completo':'Panorama'});
+
+  /* imprimir: abre as camadas antes e restaura depois */
+  var abertos=[];
+  window.addEventListener('beforeprint',function(){abertos=$$('details').map(function(x){var o=x.open;x.open=true;return o})});
+  window.addEventListener('afterprint',function(){$$('details').forEach(function(x,i){x.open=!!abertos[i]})});
+  var bi=$('#btn-imprimir');if(bi)bi.addEventListener('click',function(){window.print()});
+
+  /* diagramas exploráveis */
+  $$('[data-explora]').forEach(function(box,bi){
+    var itens=$$('.explora-item',box),painel=$('.explora-painel',box);if(!itens.length||!painel)return;
+    var chips=d.createElement('div');chips.className='explora-chips';chips.setAttribute('role','tablist');
+    chips.setAttribute('aria-label','Partes do diagrama');
+    painel.parentNode.insertBefore(chips,painel);painel.setAttribute('aria-live','polite');
+    function ativar(id,foco){
+      itens.forEach(function(it){var on=it.id===id;it.classList.toggle('ativo',on)});
+      $$('.chip',chips).forEach(function(c){var on=c.getAttribute('data-id')===id;c.setAttribute('aria-selected',on);c.tabIndex=on?0:-1;if(on&&foco)c.focus()});
+      $$('.alvo',box).forEach(function(a){a.classList.toggle('ativo',a.getAttribute('data-alvo')===id)});
+    }
+    itens.forEach(function(it,i){
+      it.setAttribute('role','tabpanel');
+      var c=d.createElement('button');c.type='button';c.className='chip';c.setAttribute('role','tab');c.setAttribute('data-id',it.id);
+      c.setAttribute('aria-controls',it.id);c.textContent=it.getAttribute('data-rotulo')||('Parte '+(i+1));
+      c.addEventListener('click',function(){ativar(it.id)});
+      c.addEventListener('keydown',function(e){var k=e.key,n=null;
+        if(k==='ArrowRight'||k==='ArrowDown')n=itens[(i+1)%itens.length];
+        else if(k==='ArrowLeft'||k==='ArrowUp')n=itens[(i-1+itens.length)%itens.length];
+        else if(k==='Home')n=itens[0];else if(k==='End')n=itens[itens.length-1];
+        if(n){e.preventDefault();ativar(n.id,true)}});
+      chips.appendChild(c);
+    });
+    $$('.alvo',box).forEach(function(a){
+      a.addEventListener('click',function(){var id=a.getAttribute('data-alvo');ativar(id);
+        var r=painel.getBoundingClientRect();if(r.top>window.innerHeight-80||r.bottom<60)painel.scrollIntoView({behavior:semMov?'auto':'smooth',block:'nearest'})});
+    });
+    ativar(itens[0].id);
+  });
+
+  /* termos (toggletip) */
+  function fecharTermos(ex){$$('.termo.aberto').forEach(function(t){if(t!==ex){t.classList.remove('aberto');var b=$('button',t);if(b)b.setAttribute('aria-expanded','false')}})}
+  $$('.termo').forEach(function(t){var b=$('button',t),n=$('.termo-nota',t);if(!b||!n)return;
+    b.addEventListener('click',function(e){e.stopPropagation();fecharTermos(t);var on=t.classList.toggle('aberto');b.setAttribute('aria-expanded',on);
+      if(on){n.style.left='0';var r=n.getBoundingClientRect(),ex=r.right-(h.clientWidth-10);if(ex>0)n.style.left=(-ex)+'px'}})});
+
+  /* referências: prévia da fonte */
+  var pop=null,dono=null;
+  function fecharPop(){if(pop){pop.remove();pop=null}if(dono){dono.setAttribute('aria-expanded','false');dono=null}}
+  $$('a.ref[href^="#"]').forEach(function(a){
+    a.setAttribute('aria-expanded','false');
+    a.addEventListener('click',function(e){
+      var alvo=d.getElementById(a.getAttribute('href').slice(1));if(!alvo)return;
+      e.preventDefault();e.stopPropagation();
+      if(dono===a){fecharPop();return}
+      fecharPop();fecharTermos();
+      pop=d.createElement('div');pop.className='ref-pop';pop.setAttribute('role','dialog');pop.setAttribute('aria-label','Fonte');
+      pop.innerHTML='<button class="fechar" type="button" aria-label="Fechar">×</button><div>'+alvo.innerHTML+'</div>'+
+        '<p style="margin:.7rem 0 0"><a href="#'+alvo.id+'" class="ir-fonte">Ver na lista de fontes ↓</a></p>';
+      d.body.appendChild(pop);dono=a;a.setAttribute('aria-expanded','true');
+      var r=a.getBoundingClientRect(),w=pop.offsetWidth,x=Math.max(12,Math.min(r.left+window.scrollX-20,window.scrollX+h.clientWidth-w-12));
+      pop.style.left=x+'px';pop.style.top=(r.bottom+window.scrollY+8)+'px';
+      $('.fechar',pop).addEventListener('click',function(){var o=dono;fecharPop();if(o)o.focus()});
+      $('.ir-fonte',pop).addEventListener('click',function(){fecharPop()});
+      pop.addEventListener('click',function(ev){ev.stopPropagation()});
+    });
+  });
+  d.addEventListener('click',function(){fecharPop();fecharTermos()});
+  d.addEventListener('keydown',function(e){if(e.key==='Escape'){var o=dono;fecharPop();fecharTermos();if(o)o.focus()}});
+
+  /* âncoras dentro de camadas fechadas (ex.: versículos) */
+  function abrirAte(el){var p=el;while(p&&p!==d.body){if(p.tagName==='DETAILS')p.open=true;p=p.parentNode}}
+  function irParaHash(){var id=decodeURIComponent(location.hash.slice(1));if(!id)return;var el=d.getElementById(id);if(!el)return;
+    if(h.classList.contains('panorama')&&bmodo&&el.offsetParent===null)bmodo.click();
+    abrirAte(el);setTimeout(function(){rolar(el);if(el.matches('ol.versos li')){el.classList.add('alvo-verso');setTimeout(function(){el.classList.remove('alvo-verso')},2600)}},30)}
+  window.addEventListener('hashchange',irParaHash);
+  $$('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(){var el=d.getElementById(a.getAttribute('href').slice(1));if(el)abrirAte(el);
+    if(el&&location.hash===a.getAttribute('href'))irParaHash()})});
+  if(location.hash)irParaHash();
+
+  /* dicas de valores em gráficos: elementos com data-dica */
+  var dica=$('#dica');
+  $$('[data-dica]').forEach(function(el){
+    function mostra(e){dica.textContent=el.getAttribute('data-dica');dica.style.display='block';
+      var r=el.getBoundingClientRect(),x=(e&&e.clientX)||r.left+r.width/2,y=r.top;
+      dica.style.left=Math.max(8,Math.min(x-dica.offsetWidth/2,h.clientWidth-dica.offsetWidth-8))+'px';dica.style.top=Math.max(8,y-dica.offsetHeight-8)+'px'}
+    function some(){dica.style.display='none'}
+    el.addEventListener('mouseenter',mostra);el.addEventListener('mousemove',mostra);el.addEventListener('mouseleave',some);
+    el.addEventListener('focus',function(){mostra()});el.addEventListener('blur',some);
+    el.addEventListener('click',function(e){e.stopPropagation();mostra(e);setTimeout(some,2600)});
+  });
+
+  /* entrada suave das figuras */
+  var rev=$$('.revela');
+  if(rev.length){if(semMov||!('IntersectionObserver' in window)){rev.forEach(function(r){r.classList.add('visto')})}
+    else{var ir=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visto');ir.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+      rev.forEach(function(r){ir.observe(r)})}}
+})();
+</script>
+</body>
+</html>
