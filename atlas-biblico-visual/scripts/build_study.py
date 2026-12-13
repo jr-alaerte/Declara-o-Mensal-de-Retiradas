@@ -35,9 +35,16 @@ def main() -> None:
     ap.add_argument("conteudo", help="Arquivo com o fragmento de conteúdo (HTML).")
     ap.add_argument("-o", "--saida", required=True, help="Arquivo HTML final.")
     ap.add_argument("--template", default=str(TEMPLATE))
+    ap.add_argument("--sem-fontes", action="store_true",
+                    help="Não embute a fonte tipográfica (arquivo ~125 KB menor; usa fontes do sistema).")
     a = ap.parse_args()
 
     tpl = Path(a.template).read_text(encoding="utf-8")
+    # Fonte tipográfica (Gentium Book Plus, licença OFL) embutida como data URI: o estudo
+    # continua sendo um arquivo só, sem rede. Sem o arquivo, valem as fontes do sistema.
+    fontes = Path(__file__).resolve().parent.parent / "assets" / "fontes.css"
+    if "/*ATLAS:FONTES*/" in tpl and fontes.exists() and not a.sem_fontes:
+        tpl = tpl.replace("/*ATLAS:FONTES*/", fontes.read_text(encoding="utf-8").strip(), 1)
     frag = Path(a.conteudo).read_text(encoding="utf-8")
 
     meta = dict((k.lower(), v.strip()) for k, v in re.findall(r"<!--\s*atlas:([\w-]+)\s*=\s*(.*?)\s*-->", frag))

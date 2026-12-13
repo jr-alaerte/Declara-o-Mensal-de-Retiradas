@@ -22,7 +22,7 @@ Consequência prática: **não escreva JavaScript no fragmento** e não esconda 
 | Versículos clicáveis | Link para `#v-rm-8-4` abre o texto bíblico recolhido e destaca o verso | Usar os `id` que `bible_lookup.py` gera |
 | Dicas em gráficos | Elementos com `data-dica` mostram o valor ao passar o mouse, focar ou tocar | `tabindex="0"` e `aria-label` em cada marca |
 | Impressão | Botão "Imprimir"; a folha de estilos abre todas as camadas, remove a navegação e mostra os endereços das fontes | Nada |
-| Movimento reduzido | Com `prefers-reduced-motion`, não há animação de entrada nem rolagem suave | Nada |
+| Movimento | Um único movimento automático: os marcos da imagem de abertura surgem em sequência. Com `prefers-reduced-motion`, nem isso nem a rolagem suave | Classe `marco` nos marcos da abertura |
 
 ## 3. Teclado
 
@@ -57,10 +57,10 @@ Consequência prática: **não escreva JavaScript no fragmento** e não esconda 
 
 ## 7. Autonomia do arquivo
 
-- Nenhuma requisição de rede: sem `<script src>`, `<link>`, `<img src="http…">`, `@import`, fontes remotas, `fetch`. O validador reprova.
+- Nenhuma requisição de rede: sem `<script src>`, `<link>`, `<img src="http…">`, `@import`, fontes remotas, `fetch`. O validador reprova. A fonte tipográfica vai embutida no próprio arquivo.
 - Nada de `localStorage` ou cookies: o estudo não guarda dados do leitor.
 - Links externos (fontes) abrem normalmente; o estudo funciona sem eles.
-- Peso: abaixo de 700 KB (o exemplo tem cerca de 110 KB). O que mais pesa é SVG com caminhos excessivos — simplifique o desenho.
+- Peso: abaixo de 700 KB (o exemplo tem cerca de 240 KB, dos quais 125 KB são a fonte embutida). O que mais pesa é SVG com caminhos excessivos — simplifique o desenho.
 
 ## 8. Como testar
 

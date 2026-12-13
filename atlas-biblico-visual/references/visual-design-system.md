@@ -21,6 +21,9 @@ A referência é um **atlas ilustrado**: papel claro, tinta escura, poucas cores
 - **Símbolo, não retrato.** Pessoas como silhuetas simples; sem rostos, sem tentativa de retratar Deus Pai. Cenas históricas são "representação artística" e a legenda diz isso.
 - **Uma ideia por figura.** Duas ideias, duas figuras.
 - **Não é painel.** Evite cartões de métricas, grades de ícones, gradientes chamativos, sombras pesadas, emojis.
+- **Prancha, não cartão.** Figuras são pranchas de atlas (filete duplo, canto reto). Texto corrido, citações e camadas não ficam em caixas; só o que se clica tem forma de botão.
+- **Letreiro de mapa.** Rótulos pequenos vão em itálico, com maiúscula só na primeira letra. Nada de CAIXA ALTA espaçada, de pontos medianos entre metadados ("A · B · C") nem de setas penduradas em links.
+- **A ousadia fica num lugar só:** a imagem de abertura. Todo o resto é contido.
 - **Sem formas aleatórias.** Círculos e blobs decorativos sem sentido estão proibidos; cada forma representa algo do texto.
 
 ## 2. Paleta e tipografia
@@ -41,7 +44,9 @@ Variáveis já definidas no template:
 - A cor de destaque do estudo vem do metadado `atlas:destaque` (`terracota`, `petroleo` ou `dourado`). Escolha pelo tom do texto.
 - Dê **significado estável** às cores dentro de um estudo (por exemplo: petróleo = Espírito; grafite = morte; dourado = glória) e mantenha em todas as figuras.
 - Não acrescente cores fora da paleta. Texto sempre em grafite sobre claro, ou papel sobre escuro.
-- Tipografia: títulos em serifada de sistema (`--f-titulo`), corpo em serifada de leitura (`--f-texto`), rótulos e interface em sem serifa (`--f-ui`). São fontes do sistema — não carregue fontes externas.
+- Tipografia: **uma família, Gentium Book Plus** (SIL International, criada para a edição de Escrituras; grego politônico completo), usada em títulos, corpo, legendas e texto dos SVG. Títulos grandes em peso regular; ênfase por tamanho e por itálico, não por negrito. A sem serifa do sistema (`--f-ui`) fica só nos controles: botões, abas e etiquetas.
+- A fonte está em `assets/fontes.css` e é embutida pelo `build_study.py` como data URI (cerca de 125 KB). O arquivo final continua único e sem rede. Não carregue fontes externas. Hebraico e outros alfabetos usam a fonte do sistema.
+- Montagem manual (sem o script) ou `--sem-fontes`: valem as serifadas do sistema, e o desenho continua íntegro.
 
 ## 3. Componentes do template (marcação)
 
@@ -51,10 +56,10 @@ O fragmento contém, nesta ordem: metadados, `header.hero`, `p.faixa-panorama`, 
 
 ```html
 <header class="hero">
-  <p class="passagem">Romanos 8:1-17 · carta apostólica</p>
+  <p class="passagem">Romanos 8:1-17, carta apostólica</p>
   <h1>Título curto e concreto</h1>
   <p class="sub">Uma frase que diz a pergunta ou a tese do estudo.</p>
-  <figure class="fig revela"><div class="quadro"><svg ...>...</svg></div><figcaption>...</figcaption></figure>
+  <figure class="fig"><div class="quadro"><svg ...>...</svg></div><figcaption>...</figcaption></figure>
   <div class="sintese"><h2>Em poucas linhas</h2><p>...</p></div>
   <!-- bloco gerado por bible_lookup.py --format html -->
 </header>
@@ -99,7 +104,7 @@ Dentro de `.corpo`, marque com `class="essencial"` o que deve continuar visível
       <circle class="f-terracota marca-alvo" .../><text class="sv-claro" ...>1</text></g>
   </svg></div><figcaption>...</figcaption></figure>
   <div class="explora-painel">
-    <article class="explora-item" id="p1" data-rotulo="1 · Rótulo curto">
+    <article class="explora-item" id="p1" data-rotulo="1. Rótulo curto">
       <p class="rotulo-item">Etiqueta opcional</p><h4>Título</h4><p>Explicação.</p>
     </article>
   </div>
@@ -118,13 +123,13 @@ O script cria os botões a partir de `data-rotulo`. Sem JavaScript, todos os ite
 
 ```html
 <article class="autor" id="autor-calvino">
-  <header><p class="autor-era">Tradição · datas</p><h3>Nome</h3>
+  <header><p class="autor-era">Tradição, datas</p><h3>Nome</h3>
     <p class="autor-obra"><cite>Obra</cite> (ano), local</p></header>
   <p>Paráfrase. <span class="tipo tipo-parafrase">paráfrase</span><a class="ref" href="#f3" aria-label="Fonte 3">3</a></p>
   <blockquote class="citacao" data-tipo="literal" data-fonte="f3" data-traducao="propria">
     <p>Citação traduzida.</p>
     <footer>Autor, <cite>Obra</cite>, local<a class="ref" href="#f3" aria-label="Fonte 3">3</a>
-      <span class="tipo tipo-literal">citação literal · tradução nossa</span></footer>
+      <span class="tipo tipo-literal">citação literal, tradução nossa</span></footer>
     <details class="original"><summary>Texto consultado</summary><p lang="en">Original text.</p></details>
   </blockquote>
 </article>
@@ -132,13 +137,13 @@ O script cria os botões a partir de `data-rotulo`. Sem JavaScript, todos os ite
 
 Etiquetas: `tipo-literal`, `tipo-parafrase`, `tipo-secundaria`, `tipo-sintese`, `tipo-fornecido`.
 
-**Conexões**: use um diagrama explorável e, em cada item, `<p class="rotulo-item con-citacao|con-alusao|con-paralelo">Tipo · com qual verso</p>`. Legenda de linhas: `<ul class="legenda">` com pequenos SVG `aria-hidden`.
+**Conexões**: use um diagrama explorável e, em cada item, `<p class="rotulo-item con-citacao|con-alusao|con-paralelo">Tipo, com qual verso</p>`. Legenda de linhas: `<ul class="legenda">` com pequenos SVG `aria-hidden`.
 
 **Divergências**
 
 ```html
 <div class="leituras">
-  <article class="leitura"><h4>Leitura A</h4><p class="quem">Quem · quando<a class="ref" href="#f3">3</a></p><p>...</p></article>
+  <article class="leitura"><h4>Leitura A</h4><p class="quem">Quem, quando<a class="ref" href="#f3">3</a></p><p>...</p></article>
   <article class="leitura">...</article>
 </div>
 <p class="balanco essencial"><b>Balanço</b>Texto. <span class="tipo tipo-sintese">síntese do estudo</span></p>
@@ -169,7 +174,7 @@ Etiquetas: `tipo-literal`, `tipo-parafrase`, `tipo-secundaria`, `tipo-sintese`, 
 5. **Ponha o texto fora do SVG.** No desenho ficam numerais e rótulos de uma ou duas palavras; a explicação vai para a legenda, os botões e os painéis.
 6. **Renderize e olhe**, no celular e no desktop, antes de aceitar.
 
-Imagem de abertura: resume o percurso do estudo inteiro e traz marcos numerados que são links (`<a href="#mov-1">`) para as partes.
+Imagem de abertura: resume o percurso do estudo inteiro e traz marcos numerados que são links para as partes: `<a class="marco" style="--i:0" href="#mov-1">` (`--i` = 0, 1, 2… é a ordem em que os marcos surgem ao abrir a página — o único movimento automático do estudo).
 
 ## 5. Ilustrações SVG: regras técnicas
 
@@ -177,11 +182,11 @@ Imagem de abertura: resume o percurso do estudo inteiro e traz marcos numerados 
 - **Acessibilidade**: `role="img"`, `<title id>` e `<desc id>` ligados por `aria-labelledby`. A `<desc>` descreve a cena para quem não a vê. Os `id` precisam ser únicos no documento inteiro (use sufixos como `-tit` e `-desc`).
 - **Tamanho de letra**: no celular o SVG encolhe para cerca de 340 px. O tamanho efetivo é `font-size × 340 ÷ largura do viewBox` e precisa ficar **acima de 9 px**. Na prática: `font-size ≥ largura do viewBox ÷ 33` — **22** em 720, **30** em 960, **15** em 480.
 - Defina `font-size` no próprio elemento `<text>` (ou no `<g>`). As classes `sv-*` não fixam tamanho.
-- **Cores por classe**, para herdar a paleta: preenchimento `f-papel f-marfim f-areia f-areia2 f-linha f-terracota f-terracota-e f-dourado f-dourado-e f-petroleo f-petroleo-e f-petroleo-c f-grafite f-grafite2 f-grafite3 f-nada`; traço `l-grafite l-grafite2 l-linha l-terracota l-petroleo l-dourado l-papel l-areia2`; estilo `tracejado pontilhado`; texto `sv-claro` (claro sobre escuro), `sv-rot`, `sv-cx` (caixa alta), `sv-tit`, `sv-nota`, `sv-gr`.
+- **Cores por classe**, para herdar a paleta: preenchimento `f-papel f-marfim f-areia f-areia2 f-linha f-terracota f-terracota-e f-dourado f-dourado-e f-petroleo f-petroleo-e f-petroleo-c f-grafite f-grafite2 f-grafite3 f-nada`; traço `l-grafite l-grafite2 l-linha l-terracota l-petroleo l-dourado l-papel l-areia2`; estilo `tracejado pontilhado`; texto `sv-claro` (claro sobre escuro), `sv-rot` (rótulo), `sv-cx` (rótulo de região, em itálico), `sv-tit`, `sv-nota`, `sv-gr`.
 - Texto claro só sobre preenchimento escuro (grafite, petróleo, terracota). Não use dourado como cor de texto.
 - Deixe margem de 16 unidades nas bordas; texto encostado na borda corta em telas pequenas.
 - Nada de `<image>`, `<foreignObject>`, fontes embutidas, filtros pesados ou scripts dentro do SVG.
-- Animação: no máximo a entrada suave da classe `revela`. O significado não pode depender de movimento.
+- Animação: só a sequência dos marcos da abertura (classe `marco`). Não anime figuras ao rolar a página. O significado não pode depender de movimento.
 
 ## 6. Repertório de diagramas
 
@@ -221,3 +226,4 @@ Só quando há um número verdadeiro a mostrar (por exemplo, frequência de uma 
 - Facho de luz dourado translúcido sobre verde-petróleo: vira mancha oliva. Sobre fundos escuros, use formas opacas.
 - Linhas de um mapa de conexões cruzando-se: reposicione os nós.
 - Estudo que começa com três telas de texto antes da primeira imagem.
+- Rótulos em caixa alta, cartões arredondados para tudo, um destaque de cor numa palavra do título: são marcas de página genérica.

@@ -21,7 +21,7 @@ Execute o fluxo inteiro sem pedir confirmações. Pergunte ao usuário somente s
 |---|---|
 | `scripts/bible_lookup.py` | Texto bíblico em português (Bíblia Livre, licença aberta), offline |
 | `templates/study-template.html` | Esqueleto com todo o CSS e o JavaScript; só o conteúdo muda |
-| `scripts/build_study.py` | Monta o HTML final a partir de um fragmento de conteúdo |
+| `scripts/build_study.py` | Monta o HTML final a partir de um fragmento de conteúdo e embute a fonte (`assets/fontes.css`) |
 | `scripts/validate_study.py` | Reprova lacunas, citações sem fonte, links quebrados, registro incoerente |
 | `scripts/check_render.mjs` | Abre o estudo em navegador (celular e desktop), testa interações e captura telas |
 | `examples/example-study.html` | Estudo completo de Romanos 8:1-17 — referência de qualidade |
@@ -88,7 +88,7 @@ Leia `references/visual-design-system.md` (componentes, paleta, regras de SVG) e
 2. Desenhe as ilustrações em **SVG inline, originais**: uma imagem de abertura que resuma o percurso e um diagrama para cada ideia que se entende melhor vendo. Nada de imagem externa, gerador de imagens ou cópia de arte alheia (inclusive do BibleProject — a inspiração é o método, não o traço).
 3. Monte: `python scripts/build_study.py estudo.conteudo.html -o estudo.html`
 
-**Sem execução de código** (por exemplo, numa conversa sem ferramentas): leia `templates/study-template.html`, copie-o inteiro e substitua o bloco entre `<!--ATLAS:CONTENT-->` e `<!--/ATLAS:CONTENT-->`, o `<title>` e a `description`. Para o texto bíblico, cite apenas o que você tem certeza de reproduzir fielmente em tradução de domínio público ou aberta, ou indique as referências sem transcrever. Registre a limitação no estudo.
+**Sem execução de código** (por exemplo, numa conversa sem ferramentas): leia `templates/study-template.html`, copie-o inteiro e substitua o bloco entre `<!--ATLAS:CONTENT-->` e `<!--/ATLAS:CONTENT-->`, o `<title>` e a `description` (sem o script, o estudo usa as fontes do sistema; não tente embutir a fonte à mão). Para o texto bíblico, cite apenas o que você tem certeza de reproduzir fielmente em tradução de domínio público ou aberta, ou indique as referências sem transcrever. Registre a limitação no estudo.
 
 ### F. Revisar
 

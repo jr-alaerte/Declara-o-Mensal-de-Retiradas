@@ -88,7 +88,10 @@ atlas-biblico-visual/
 │   ├── validate_study.py            validação estrutural e de fontes
 │   ├── check_render.mjs             inspeção em navegador (celular e desktop)
 │   └── convert_blivre.py            manutenção: reconstrói o arquivo da Bíblia
-├── assets/biblia-livre.json.gz      Bíblia Livre (66 livros)
+├── assets/
+│   ├── biblia-livre.json.gz         Bíblia Livre (66 livros)
+│   ├── fontes.css                   Gentium Book Plus embutível (latino e grego)
+│   └── OFL-GentiumBookPlus.txt      licença da fonte
 ├── examples/                        estudo de Romanos 8:1-17, fragmento e registro de evidências
 └── tests/                           casos de teste, material fictício e relatório de validação
 ```
@@ -117,5 +120,6 @@ Detalhes e resultados dos testes: `tests/validation-report.md`.
 ## Créditos e licenças
 
 - **Texto bíblico:** Bíblia Livre (BLIVRE), Copyright © Diego Santos, Mario Sérgio e Marco Teles — <http://sites.google.com/site/biblialivre/>, repositório <https://github.com/blivre/BibliaLivre> (versão de 12 jan. 2025). Licença Creative Commons Atribuição 3.0 Brasil. Convertida sem alteração de redação; o crédito acompanha todo texto reproduzido nos estudos.
+- **Tipografia:** Gentium Book Plus, Copyright © 2003–2022 SIL International, SIL Open Font License 1.1 (`assets/OFL-GentiumBookPlus.txt`). Subconjuntos latino e grego embutidos em cada estudo.
 - **Ilustrações do exemplo e do template:** originais, criadas para esta skill.
 - **Fontes do estudo de exemplo:** listadas no próprio estudo.
