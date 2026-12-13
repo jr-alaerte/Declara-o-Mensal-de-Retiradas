@@ -1,0 +1,740 @@
+{
+ "estudo": "Do pasto à casa, com o Pastor — Salmo 23",
+ "data": "2026-12-13",
+ "ferramentas": {
+  "texto_biblico": "scripts/bible_lookup.py (Bíblia Livre empacotada)",
+  "web": "busca e leitura de páginas públicas com as ferramentas de pesquisa da sessão; trechos extraídos literalmente das páginas indicadas",
+  "hebraico": "contagem própria de palavras sobre o texto massorético obtido do Sefaria (MAM) e cotejado com Mechon Mamre"
+ },
+ "fontes": [
+  {
+   "id": "f1",
+   "classe": "biblia",
+   "autor": "Diego Santos, Mario Sérgio e Marco Teles",
+   "obra": "Bíblia Livre (BLIVRE)",
+   "local": "Salmo 23 e passagens citadas",
+   "url": "https://github.com/blivre/BibliaLivre",
+   "acesso": "2026-12-13",
+   "obtida_por": "arquivo empacotado na skill (assets/biblia-livre.json.gz), versão do repositório de 2025-01-12, lido com scripts/bible_lookup.py; a página do repositório e a da licença (creativecommons.org/licenses/by/3.0/br/) foram abertas para conferir os endereços"
+  },
+  {
+   "id": "f2",
+   "classe": "primaria",
+   "autor": "João Calvino",
+   "obra": "Commentary on the Book of Psalms, vol. 1 (trad. James Anderson; prefácio do tradutor: Edimburgo, junho de 1845)",
+   "local": "introdução ao Salmo 23; comentário a 23:1-4 e 23:5-6; página de rosto; prefácio do autor (Genebra, 22 jul. 1557)",
+   "url": "https://ccel.org/ccel/calvin/calcom08/calcom08.xxix.i.html",
+   "acesso": "2026-12-13",
+   "obtida_por": "leitura das páginas da CCEL (calcom08.xxix, .xxix.i, .xxix.ii, .titlepage, .vi, .ii)"
+  },
+  {
+   "id": "f3",
+   "classe": "primaria",
+   "autor": "Charles H. Spurgeon",
+   "obra": "The Treasury of David, Salmo 23",
+   "local": "introdução, exposição dos versos 1-6 e 'Explanatory Notes and Quaint Sayings' (nota de John Gadsby ao v. 4)",
+   "url": "https://archive.spurgeon.org/treasury/ps023.php",
+   "acesso": "2026-12-13",
+   "obtida_por": "leitura da página (The Spurgeon Archive); ano do volume I (1869) conforme a ficha da obra em ccel.org/ccel/spurgeon/treasury1.html"
+  },
+  {
+   "id": "f4",
+   "classe": "primaria",
+   "autor": "John Piper",
+   "obra": "Restful Words for Labor Day (1 set. 1980) e The Shepherd, the Host, and the Highway Patrol (8 set. 1980)",
+   "local": "os dois sermões inteiros",
+   "url": "https://www.desiringgod.org/messages/restful-words-for-labor-day",
+   "acesso": "2026-12-13",
+   "obtida_por": "leitura das duas páginas (Desiring God); segunda URL: https://www.desiringgod.org/messages/the-shepherd-the-host-and-the-highway-patrol"
+  },
+  {
+   "id": "f5",
+   "classe": "dados",
+   "autor": "Sefaria / Mechon Mamre",
+   "obra": "Texto massorético do Salmo 23 (Miqra according to the Masorah, CC BY-SA)",
+   "local": "Salmo 23:1-6",
+   "url": "https://www.sefaria.org/api/texts/Psalms.23?context=0&commentary=0",
+   "acesso": "2026-12-13",
+   "obtida_por": "leitura da resposta da interface de dados do Sefaria e da página mechon-mamre.org/p/pt/pt2623.htm; contagem de palavras feita por script próprio"
+  },
+  {
+   "id": "f6",
+   "classe": "secundaria",
+   "autor": "Robert G. Bratcher e William D. Reyburn",
+   "obra": "A Handbook on the Book of Psalms (UBS Helps for Translators), Nova York: UBS, 1991",
+   "local": "comentário a Sl 23:4",
+   "url": "https://tips.translation.bible/story/translation-commentary-on-psalm-234/",
+   "acesso": "2026-12-13",
+   "obtida_por": "leitura do trecho reproduzido com permissão em TIPs (Translation Insights & Perspectives); o livro não foi consultado"
+  },
+  {
+   "id": "f7",
+   "classe": "secundaria",
+   "autor": "Biblical Studies Press",
+   "obra": "NET Bible (New English Translation), notas dos tradutores",
+   "local": "notas ao Salmo 23:5-6",
+   "url": "https://www.bible.com/bible/107/PSA.23.NET",
+   "acesso": "2026-12-13",
+   "obtida_por": "leitura da página do Salmo 23 na NET em bible.com (a página netbible.org não abriu)"
+  },
+  {
+   "id": "f8",
+   "classe": "primaria",
+   "autor": "Agostinho de Hipona",
+   "obra": "Exposition on Psalm 23 (NPNF, primeira série, v. 8, ed. Philip Schaff, 1888; tradução anônima; revista por Kevin Knight)",
+   "local": "parágrafos 1 a 6",
+   "url": "https://www.newadvent.org/fathers/1801023.htm",
+   "acesso": "2026-12-13",
+   "obtida_por": "leitura da página (New Advent)"
+  },
+  {
+   "id": "f9",
+   "classe": "dados",
+   "autor": "Christian Classics Ethereal Library",
+   "obra": "Fichas de autor: Calvino, Spurgeon, Agostinho",
+   "local": "dados biográficos",
+   "url": "https://ccel.org/ccel/calvin",
+   "acesso": "2026-12-13",
+   "obtida_por": "leitura das páginas ccel.org/ccel/calvin, /spurgeon e /augustine"
+  }
+ ],
+ "afirmacoes": [
+  {
+   "id": "a01",
+   "onde": "Autores › Calvino › citação",
+   "tipo": "literal",
+   "fonte": "f2",
+   "afirmacao": "Deus se apresentou como pastor, em seu Filho, mais claramente do que aos pais sob a Lei.",
+   "trecho_fonte": "Now, since God, in the person of his only begotten Son, has exhibited himself to us as our shepherd, much more clearly than he did in old time to the fathers who lived under the Law, we do not render sufficient honor to his protecting care, if we do not lift our eyes to behold it, and keeping them fixed upon it, tread all fears and terrors under our feet.",
+   "verificado": true
+  },
+  {
+   "id": "a02",
+   "onde": "Autores › Spurgeon › citação",
+   "tipo": "literal",
+   "fonte": "f3",
+   "afirmacao": "A morte não é a casa, mas o pórtico.",
+   "trecho_fonte": "Death is not the house but the porch, not the goal but the passage to it.",
+   "verificado": true
+  },
+  {
+   "id": "a03",
+   "onde": "Autores › Piper › citação",
+   "tipo": "literal",
+   "fonte": "f4",
+   "afirmacao": "Falamos sobre Deus no pasto e clamamos a Deus no desfiladeiro.",
+   "trecho_fonte": "We are more prone to talk about God when we are in the green pasture and more prone to cry out to God when we enter some fearful ravine.",
+   "verificado": true
+  },
+  {
+   "id": "a04",
+   "onde": "Divergências › Aprofundar › Calvino",
+   "tipo": "literal",
+   "fonte": "f2",
+   "afirmacao": "Não cabe ler as veredas como direção do Espírito Santo.",
+   "trecho_fonte": "As he still continues his metaphor, it would be out of place to understand this as referring to the direction of the Holy Spirit.",
+   "verificado": true
+  },
+  {
+   "id": "a05",
+   "onde": "Divergências › Aprofundar › Spurgeon",
+   "tipo": "literal",
+   "fonte": "f3",
+   "afirmacao": "Os pastos verdes são as Escrituras.",
+   "trecho_fonte": "What are these \"green pastures\" but the Scriptures of truth—always fresh, always rich, and never exhausted?",
+   "verificado": true
+  },
+  {
+   "id": "a06",
+   "onde": "Divergências › Aprofundar › Agostinho",
+   "tipo": "literal",
+   "fonte": "f8",
+   "afirmacao": "A água do refrigério é o batismo.",
+   "trecho_fonte": "By the water of baptism, whereby they are refreshed who have lost health and strength, has He brought me up.",
+   "verificado": true
+  },
+  {
+   "id": "a07",
+   "onde": "Contexto; Autores › Calvino",
+   "tipo": "parafrase",
+   "fonte": "f2",
+   "afirmacao": "O salmo é só ação de graças; Calvino supõe que foi composto quando Davi reinava em paz.",
+   "trecho_fonte": "This psalm is neither intermingled with prayers, nor does it complain of miseries for the purpose of obtaining relief; but it contains simply a thanksgiving, from which it appears that it was composed when David had obtained peaceable possession of the kingdom, and lived in prosperity",
+   "verificado": true
+  },
+  {
+   "id": "a08",
+   "onde": "Autores › Calvino; Aplicação",
+   "tipo": "parafrase",
+   "fonte": "f2",
+   "afirmacao": "Davi faz dos benefícios degraus para subir a Deus; na prosperidade é que mais facilmente o esquecemos.",
+   "trecho_fonte": "calling to remembrance the benefits which God had conferred upon him, makes them ladders by which he may ascend nearer to Him [...] there is nothing into which we more easily fall than into a forgetfulness of him, when we are in the enjoyment of peace and comfort",
+   "verificado": true
+  },
+  {
+   "id": "a09",
+   "onde": "Aplicação",
+   "tipo": "parafrase",
+   "fonte": "f2",
+   "afirmacao": "Deus é pastor dos que reconhecem a própria fraqueza e se deixam governar por ele.",
+   "trecho_fonte": "God is a shepherd only to those who, touched with a sense of their own weakness and poverty, feel their need of his protection, and who willingly abide in his sheepfold, and surrender themselves to be governed by him",
+   "verificado": true
+  },
+  {
+   "id": "a10",
+   "onde": "Texto › mov. 1",
+   "tipo": "parafrase",
+   "fonte": "f2",
+   "afirmacao": "Quem tem fartura sem Deus por pastor continua vazio e faminto.",
+   "trecho_fonte": "As those who enjoy the greatest abundance of outward good things are empty and famished if God is not their shepherd; so it is beyond all doubt that those whom he has taken under his charge shall not want a full abundance of all good things",
+   "verificado": true
+  },
+  {
+   "id": "a11",
+   "onde": "Texto › mov. 1 › Leva às águas",
+   "tipo": "parafrase",
+   "fonte": "f2",
+   "afirmacao": "Águas tranquilas são correntes mansas; as rápidas são incômodas e perigosas para as ovelhas.",
+   "trecho_fonte": "David has used the phrase, the quiet waters, to express gently flowing waters; for rapid streams are inconvenient for sheep to drink in, and are also for the most part hurtful",
+   "verificado": true
+  },
+  {
+   "id": "a12",
+   "onde": "Autores › Calvino; Divergências › Leitura A",
+   "tipo": "parafrase",
+   "fonte": "f2",
+   "afirmacao": "Pastos e águas figuram a abundância do necessário à vida presente.",
+   "trecho_fonte": "He, therefore, compares the great abundance of all things requisite for the purposes of the present life which he enjoyed, to meadows richly covered with grass, and to gently flowing streams of water",
+   "verificado": true
+  },
+  {
+   "id": "a13",
+   "onde": "Texto › mov. 1 › Restaura a alma",
+   "tipo": "parafrase",
+   "fonte": "f2",
+   "afirmacao": "Restaurar a alma é refazer, recobrar; o bom pastor cuida da ovelha fraca ou doente.",
+   "trecho_fonte": "As it is the duty of a good shepherd to cherish his sheep, and when they are diseased or weak to nurse and support them, David declares that this was the manner in which he was treated by God. The restoring of the soul, as we have translated it, or the conversion of the soul, as it is, literally rendered, is of the same import as to make anew, or to recover",
+   "verificado": true
+  },
+  {
+   "id": "a14",
+   "onde": "Autores › Calvino; Divergências › Leitura A",
+   "tipo": "parafrase",
+   "fonte": "f2",
+   "afirmacao": "Veredas de justiça são caminhos planos e fáceis.",
+   "trecho_fonte": "By the paths of righteousness, he means easy and plain paths.",
+   "verificado": true
+  },
+  {
+   "id": "a15",
+   "onde": "Texto › mov. 1 › Guia pelas veredas",
+   "tipo": "parafrase",
+   "fonte": "f2",
+   "afirmacao": "'Por causa de seu nome' exclui o mérito de Davi.",
+   "trecho_fonte": "That, however, he may not ascribe any thing to his own worth or merit, David represents the goodness of God as the cause of so great liberality, declaring that God bestows all these things upon him for his own name's sake.",
+   "verificado": true
+  },
+  {
+   "id": "a16",
+   "onde": "Texto › mov. 2 › Aprofundar",
+   "tipo": "parafrase",
+   "fonte": "f2",
+   "afirmacao": "O verso 4 fala de qualquer adversidade.",
+   "trecho_fonte": "David, therefore, here expressly declares, that if any adversity should befall him, he would lean upon the providence of God.",
+   "verificado": true
+  },
+  {
+   "id": "a17",
+   "onde": "Texto › mov. 2",
+   "tipo": "parafrase",
+   "fonte": "f2",
+   "afirmacao": "Davi não se diz imune ao medo; se não temesse, não precisaria de consolo.",
+   "trecho_fonte": "Yet David did not mean to say that he was devoid of all fear, but only that he would surmount it so as to go without fear wherever his shepherd should lead him. [...] What need would he have had of that consolation, if he had not been disquieted and agitated with fear?",
+   "verificado": true
+  },
+  {
+   "id": "a18",
+   "onde": "Texto › mov. 2 › Aprofundar",
+   "tipo": "secundaria",
+   "fonte": "f2",
+   "afirmacao": "Gramáticos judeus explicam a palavra do v. 4 como composto ('sombra mortal').",
+   "trecho_fonte": "For the Jewish grammarians think that צלמות, tsalmaveth, which we have translated the shadow of death, is a compound word, as if one should say deadly shade.",
+   "verificado": true,
+   "observacao": "Calvino relata a opinião de terceiros; os gramáticos não foram lidos."
+  },
+  {
+   "id": "a19",
+   "onde": "Texto › mov. 3",
+   "tipo": "parafrase",
+   "fonte": "f2",
+   "afirmacao": "No v. 5 Davi repete sem figura o que dissera sob a imagem do pastor.",
+   "trecho_fonte": "David, therefore, now repeats, without a figure, what he has hitherto declared, concerning the beneficence of God, under the similitude of a shepherd.",
+   "verificado": true
+  },
+  {
+   "id": "a20",
+   "onde": "Texto › mov. 3 › A mesa posta",
+   "tipo": "parafrase",
+   "fonte": "f2",
+   "afirmacao": "Deus sustenta como um pai que estende a mão para alimentar o filho.",
+   "trecho_fonte": "he means that God furnished him with sustenance without trouble or difficulty on his part, just as if a father should stretch forth his hand to give food to his child.",
+   "verificado": true
+  },
+  {
+   "id": "a21",
+   "onde": "Texto › mov. 3 › O óleo",
+   "tipo": "parafrase",
+   "fonte": "f2",
+   "afirmacao": "Nas festas mais ricas, perfumar o convidado com unguentos era sinal de boa acolhida.",
+   "trecho_fonte": "We know that in old time, ointments were used at the more magnificent feasts, and no man thought he had honourably received his guests if he had not perfumed them therewith.",
+   "verificado": true
+  },
+  {
+   "id": "a22",
+   "onde": "Texto › mov. 3 › O cálice",
+   "tipo": "parafrase",
+   "fonte": "f2",
+   "afirmacao": "Óleo e cálice indicam abundância além do necessário, que pede gratidão e moderação.",
+   "trecho_fonte": "Now, this exuberant store of oil, and also this overflowing cup, ought to be explained as denoting the abundance which goes beyond the mere supply of the common necessaries of life [...] let each of us stir up himself to gratitude to God for his benefits [...] those who have greater abundance than others are bound to observe moderation",
+   "verificado": true
+  },
+  {
+   "id": "a23",
+   "onde": "Texto › mov. 4",
+   "tipo": "parafrase",
+   "fonte": "f2",
+   "afirmacao": "Davi não vive só por viver; os confortos valem na medida em que o ajudam a viver para Deus.",
+   "trecho_fonte": "I do not live for the mere purpose of living, but rather to exercise myself in the fear and service of God [...] he valued all the comforts of the flesh only in proportion as they served to enable him to live to God",
+   "verificado": true
+  },
+  {
+   "id": "a24",
+   "onde": "Texto › mov. 4 › Aprofundar; Autores › Calvino",
+   "tipo": "parafrase",
+   "fonte": "f2",
+   "afirmacao": "Calvino traduz 'por longura de dias', pensa no templo e no culto com os demais adoradores e vê ali a esperança da herança eterna.",
+   "trecho_fonte": "and I shall dwell in the house of Jehovah for a length of days. [...] Why did he desire so greatly to frequent the temple, but to offer sacrifices there along with his fellow-worshippers, and to improve by the other exercises of religion in meditation upon the celestial life? It is, therefore, certain that the mind of David, by the aid of the temporal prosperity which he enjoyed, was elevated to the hope of the everlasting inheritance.",
+   "verificado": true
+  },
+  {
+   "id": "a25",
+   "onde": "Autores › Calvino (era e obra); linha do tempo",
+   "tipo": "parafrase",
+   "fonte": "f2",
+   "afirmacao": "Prefácio de Calvino datado de Genebra, 22 de julho de 1557; tradução de James Anderson, com prefácio de junho de 1845.",
+   "trecho_fonte": "Geneva, July 22, 1557. JOHN CALVIN [...] translated from the original Latin, and collated with the author's French version, by the Rev. James Anderson [...] J. A. Edinburgh, June 1845.",
+   "verificado": true
+  },
+  {
+   "id": "a26",
+   "onde": "Contexto",
+   "tipo": "parafrase",
+   "fonte": "f3",
+   "afirmacao": "O salmo não registra evento especial; não precisa de outra chave além da experiência do cristão.",
+   "trecho_fonte": "it records no special event, and needs no other key than that which every Christian may find in his own bosom",
+   "verificado": true
+  },
+  {
+   "id": "a27",
+   "onde": "Contexto › Aprofundar (Sl 22–23)",
+   "tipo": "parafrase",
+   "fonte": "f3",
+   "afirmacao": "O Salmo 23 segue o 22, o salmo da cruz; só depois de 'por que me desamparaste' chega-se a 'O SENHOR é meu pastor'.",
+   "trecho_fonte": "It follows the twenty-second, which is peculiarly the Psalm of the Cross [...] It is only after we have read, \"My God, my God, why hast thou forsaken me?\" that we come to \"The Lord is my Shepherd.\"",
+   "verificado": true
+  },
+  {
+   "id": "a28",
+   "onde": "Contexto",
+   "tipo": "parafrase",
+   "fonte": "f3",
+   "afirmacao": "A palavra mais doce do salmo é o monossílabo 'meu'.",
+   "trecho_fonte": "The sweetest word of the whole is that monosyllable, \"My.\"",
+   "verificado": true
+  },
+  {
+   "id": "a29",
+   "onde": "Texto › mov. 1 › Faz deitar",
+   "tipo": "parafrase",
+   "fonte": "f3",
+   "afirmacao": "Onde o capim é alto a ponto de o rebanho deitar nele, não há risco de faltar pasto.",
+   "trecho_fonte": "There is no fear of biting the bare ground where the grass is long enough for the flock to lie down in it.",
+   "verificado": true
+  },
+  {
+   "id": "a30",
+   "onde": "Autores › Spurgeon; Divergências › Leitura B",
+   "tipo": "parafrase",
+   "fonte": "f3",
+   "afirmacao": "Águas tranquilas são as influências do Espírito; veredas de justiça, a santificação; o óleo, a unção diária do Espírito.",
+   "trecho_fonte": "What are these \"still waters\" but the influences and graces of his blessed Spirit? [...] Some Christians overlook the blessing of sanctification [...] we must go day by day to God the Holy Ghost, that we may have our heads anointed with oil",
+   "verificado": true
+  },
+  {
+   "id": "a31",
+   "onde": "Autores › Spurgeon",
+   "tipo": "parafrase",
+   "fonte": "f3",
+   "afirmacao": "Anda-se através do vale; é sombra: a sombra de um cão não morde, a da morte não destrói.",
+   "trecho_fonte": "Observe that it is not walking in the valley, but through the valley. [...] The shadow of a dog cannot bite; the shadow of a sword cannot kill; the shadow of death cannot destroy us.",
+   "verificado": true
+  },
+  {
+   "id": "a32",
+   "onde": "Texto › mov. 3 › A mesa posta",
+   "tipo": "parafrase",
+   "fonte": "f3",
+   "afirmacao": "O soldado diante do inimigo come às pressas; aqui a mesa é preparada como em dia de paz.",
+   "trecho_fonte": "When a soldier is in the presence of his enemies, if he eats at all he snatches a hasty meal, and away he hastens to the fight. But observe: \"Thou preparest a table,\" just as a servant does when she unfolds the damask cloth and displays the ornaments of the feast on an ordinary peaceful occasion.",
+   "verificado": true
+  },
+  {
+   "id": "a33",
+   "onde": "Texto › mov. 4 › Aprofundar; Autores › Spurgeon",
+   "tipo": "parafrase",
+   "fonte": "f3",
+   "afirmacao": "Morrer é subir ao andar de cima da casa do Senhor, para sempre.",
+   "trecho_fonte": "I shall only go to dwell in the upper storey of the house of the Lord for ever.",
+   "verificado": true
+  },
+  {
+   "id": "a34",
+   "onde": "Texto › mov. 2 › Aprofundar",
+   "tipo": "secundaria",
+   "fonte": "f3",
+   "afirmacao": "Nota de John Gadsby: a figura não é primeiramente a da hora da morte, mas a de um vale cercado de inimigos.",
+   "trecho_fonte": "The figure is not primarily, as is sometimes supposed, our dying moments, though it will beautifully bear that explanation; but it is the valley beset with enemies, posted on the hills.",
+   "verificado": true,
+   "observacao": "Nota de John Gadsby lida na coletânea de Spurgeon; a obra de Gadsby não foi consultada."
+  },
+  {
+   "id": "a35",
+   "onde": "Autores › linha do tempo",
+   "tipo": "parafrase",
+   "fonte": "f3",
+   "afirmacao": "Volume I de The Treasury of David (Salmos 1–26) datado de 1869 na ficha da CCEL.",
+   "trecho_fonte": "Treasury of David: Volume 1( 1869) by Charles H. Spurgeon is an exposition of Psalms 1-26",
+   "verificado": true,
+   "observacao": "Ano conforme a ficha da obra na CCEL; página de rosto não consultada."
+  },
+  {
+   "id": "a36",
+   "onde": "Autores › Piper",
+   "tipo": "parafrase",
+   "fonte": "f4",
+   "afirmacao": "Da forma do salmo: não convém falar muito sobre Deus sem falar com Deus; teologia entrelaçada com oração.",
+   "trecho_fonte": "The lesson I have learned from this form is that it is good not to talk very long about God without talking to God. [...] I should interweave my theology with prayer.",
+   "verificado": true
+  },
+  {
+   "id": "a37",
+   "onde": "Texto › mov. 1",
+   "tipo": "parafrase",
+   "fonte": "f4",
+   "afirmacao": "Talvez me faltem muitas coisas, mas nunca o que o Pastor considera bom para mim.",
+   "trecho_fonte": "I might indeed have to lack many things in following the shepherd, but I will never lack anything that the shepherd thinks is good for me.",
+   "verificado": true
+  },
+  {
+   "id": "a38",
+   "onde": "Texto › mov. 1 › Restaura a alma; Divergências › Aprofundar",
+   "tipo": "parafrase",
+   "fonte": "f4",
+   "afirmacao": "'Restaura minha alma' é refrigério, não correção moral, porque o v. 4 fala de consolo.",
+   "trecho_fonte": "The idea of comfort also occurs here in Psalm 23:4, \"Your rod and staff comfort me.\" So I think we should probably think of soul refreshment here instead of moral correction.",
+   "verificado": true
+  },
+  {
+   "id": "a39",
+   "onde": "Texto › mov. 2",
+   "tipo": "parafrase",
+   "fonte": "f4",
+   "afirmacao": "A ovelha passa pelo vale porque o pastor a conduz; o vale também é vereda de justiça.",
+   "trecho_fonte": "No, the reason the sheep is going through the valley is because the shepherd is leading it. [...] The path through the valley is also one of the paths of righteousness in which God leads.",
+   "verificado": true
+  },
+  {
+   "id": "a40",
+   "onde": "Autores › Piper; Divergências › Aprofundar",
+   "tipo": "parafrase",
+   "fonte": "f4",
+   "afirmacao": "Deus conduz pela Palavra, que revela os caminhos, e pelo Espírito, que transforma por dentro.",
+   "trecho_fonte": "We must not only have revelation from outside, namely, the Bible; we must also have transformation from the inside by the Holy Spirit. [...] The word and the Spirit team up to transform the mind, and in that way God leads us in paths of righteousness.",
+   "verificado": true
+  },
+  {
+   "id": "a41",
+   "onde": "Autores › Piper",
+   "tipo": "parafrase",
+   "fonte": "f4",
+   "afirmacao": "A graça de Deus é o ponto de partida da vereda; a glória dele, o destino.",
+   "trecho_fonte": "The path of righteousness has his grace as its starting point (for he leads me into it) and it has his glory as its destination (because his leading is for his name's sake).",
+   "verificado": true
+  },
+  {
+   "id": "a42",
+   "onde": "Texto › mov. 3",
+   "tipo": "parafrase",
+   "fonte": "f4",
+   "afirmacao": "O v. 5 não diz que a vida é festa; as horas de festa são dádivas e sinais da intenção final de Deus.",
+   "trecho_fonte": "The point of verse 5 is not that life is a big party, but that there are those festive times in life, and we should recognize them as gifts of God and signs of his ultimate intention for us.",
+   "verificado": true
+  },
+  {
+   "id": "a43",
+   "onde": "Texto › mov. 4",
+   "tipo": "parafrase",
+   "fonte": "f4",
+   "afirmacao": "O verbo hebraico é 'perseguir'; ilustração da viatura que alcança o motorista para devolver a carteira; Deus persegue com bondade e é rápido.",
+   "trecho_fonte": "The Hebrew word is much more active than \"follow.\" It almost always means pursue, often in the sense of pursue to do harm or persecute. [...] \"That motel you just left asked me to catch up with you and bring you your wallet you left on the counter.\" [...] he is also a highway patrolman pursuing you with goodness and mercy every day of your life, and he is fast.",
+   "verificado": true
+  },
+  {
+   "id": "a44",
+   "onde": "Conexões › Sl 27:4",
+   "tipo": "parafrase",
+   "fonte": "f4",
+   "afirmacao": "O grande amor de Davi é o próprio Senhor, não o que ele dá; Piper cita o Salmo 27:4.",
+   "trecho_fonte": "But David's great love is for the Lord himself, not what the Lord can give. [...] He says in Psalm 27:4, \"One thing have I asked of the Lord, that will I seek after; that I may dwell in the house of the Lord all the days of my life, to behold the beauty of the Lord and to inquire in his temple.\"",
+   "verificado": true
+  },
+  {
+   "id": "a45",
+   "onde": "Autores › Piper (era)",
+   "tipo": "parafrase",
+   "fonte": "f4",
+   "afirmacao": "Piper foi pastor da Bethlehem Baptist Church, em Minneapolis; os sermões são de 1 e 8 de setembro de 1980.",
+   "trecho_fonte": "September 8, 1980 [...] For 33 years, he served as pastor of Bethlehem Baptist Church, Minneapolis, Minnesota.",
+   "verificado": true
+  },
+  {
+   "id": "a46",
+   "onde": "Contexto › figura do centro e tabela",
+   "tipo": "parafrase",
+   "fonte": "f5",
+   "afirmacao": "55 palavras sem o título: 26 antes e 26 depois de 'porque tu estás comigo' (3 palavras), separando as palavras unidas por maqqef.",
+   "trecho_fonte": "כִּי־אַתָּה עִמָּדִי — contagem por script próprio sobre o texto do Sefaria (MAM): versos com 4 (sem o título de 2), 7, 7, 15, 10 e 12 palavras; 26 palavras antes das três de 'ki-attah immadi' e 26 depois.",
+   "verificado": true,
+   "observacao": "Resultado de contagem própria; depende do critério (maqqef separado, título excluído)."
+  },
+  {
+   "id": "a47",
+   "onde": "Texto › mov. 2 (vara e cajado)",
+   "tipo": "parafrase",
+   "fonte": "f6",
+   "afirmacao": "A vara era um porrete para afugentar animais; o cajado, um bastão longo de apoio.",
+   "trecho_fonte": "The rod was a club used to drive away wild animals; the staff was a long stick used for support in walking.",
+   "verificado": true
+  },
+  {
+   "id": "a48",
+   "onde": "Texto › mov. 2 › Aprofundar",
+   "tipo": "parafrase",
+   "fonte": "f6",
+   "afirmacao": "A palavra em outros lugares significa escuridão; o TM permite lê-la como composto ('trevas de morte', como a Septuaginta); traduções modernas evitam 'morte'.",
+   "trecho_fonte": "the word traditionally translated the shadow of death elsewhere means simply darkness (see 44.19; 107.10; Job 3.5; 10.22; 12.22; 16.16; Isa 9.2). As it appears here in the Masoretic text, however, the word may be taken as a compound, meaning \"darkness of death\" (so the Septuagint). Most modern translations avoid the word \"death\" [...] The word itself does not necessarily mean death; but by definition a dark ravine is a dangerous place.",
+   "verificado": true
+  },
+  {
+   "id": "a49",
+   "onde": "Texto › mov. 3",
+   "tipo": "parafrase",
+   "fonte": "f7",
+   "afirmacao": "No v. 5 a metáfora muda; o pano de fundo provável é o banquete real.",
+   "trecho_fonte": "In v. 5 the metaphor switches. (It would be very odd for a sheep to have its head anointed and be served wine.) The background for the imagery is probably the royal banquet.",
+   "verificado": true
+  },
+  {
+   "id": "a50",
+   "onde": "Texto › mov. 3 › O óleo",
+   "tipo": "parafrase",
+   "fonte": "f7",
+   "afirmacao": "O verbo do v. 5 não é o da unção (mashach); descreve um ato de hospitalidade.",
+   "trecho_fonte": "The verb דָשַׁן (dashan; the Piel is factitive) is often translated \"anoint,\" but this is misleading [...] One would expect the verb מָשָׁח (mashan) in this case; דָשַׁן here describes an act of hospitality extended to guests and carries the nuance \"refresh.\"",
+   "verificado": true
+  },
+  {
+   "id": "a51",
+   "onde": "Texto › mov. 4",
+   "tipo": "parafrase",
+   "fonte": "f7",
+   "afirmacao": "O verbo é 'perseguir', usado para a ação hostil de inimigos; só aqui 'bem' e 'fidelidade' são sujeito dele.",
+   "trecho_fonte": "The use of רָדַף (radaf, \"pursue, chase\") with טוֹב וָחֶסֶד (tov vakhesed, \"goodness and faithfulness\") as subject is ironic. This is the only place in the entire OT where either of these nouns appears as the subject of this verb רָדַף (radaf, \"pursue\"). This verb is often used to describe the hostile actions of enemies.",
+   "verificado": true
+  },
+  {
+   "id": "a52",
+   "onde": "Texto › mov. 4 › termo ḥesed",
+   "tipo": "secundaria",
+   "fonte": "f7",
+   "afirmacao": "Ḥesed não é só atitude ou emoção: é emoção que leva a uma ação benéfica; 'lealdade', 'fidelidade'.",
+   "trecho_fonte": "is not merely an attitude or an emotion; it is an emotion that leads to an activity beneficial to the recipient [...] \"loyalty,\" \"faithfulness\"",
+   "verificado": true,
+   "observacao": "A NET cita G. R. Clark e o HALOT; nenhum dos dois foi consultado."
+  },
+  {
+   "id": "a53",
+   "onde": "Texto › mov. 4 › Aprofundar",
+   "tipo": "parafrase",
+   "fonte": "f7",
+   "afirmacao": "A forma massorética vem de 'voltar'; a NET propõe emendar para 'habitar'.",
+   "trecho_fonte": "The verb form וְשַׁבְתִּי (vÿshavtiy) is a Qal perfect [...] from שׁוּב (shuv, \"return\") and should be translated, \"and I will return.\" But this makes no sense when construed with the following phrase [...] The form should be emended",
+   "verificado": true
+  },
+  {
+   "id": "a54",
+   "onde": "Texto › mov. 4 › Aprofundar",
+   "tipo": "parafrase",
+   "fonte": "f7",
+   "afirmacao": "A 'casa' pode ser metáfora do palácio real ou o tabernáculo/templo.",
+   "trecho_fonte": "The phrase may be purely metaphorical here, referring to the royal palace [...] If one takes the phrase more literally, it would refer to the earthly tabernacle (if one accepts Davidic authorship) or the later temple",
+   "verificado": true
+  },
+  {
+   "id": "a55",
+   "onde": "Texto › mov. 4 › Aprofundar",
+   "tipo": "parafrase",
+   "fonte": "f7",
+   "afirmacao": "'Longura de dias', dita de pessoas, costuma indicar um tempo longo, como a vida, não a eternidade.",
+   "trecho_fonte": "The phrase אֹרֶךְ יָמִים ('orekh yamim, \"length of days\") is traditionally translated \"forever.\" However, this phrase, when used elsewhere of people, usually refers to a lengthy period of time, such as one's lifetime, and does not mean \"forever\" in the sense of eternity [...] Furthermore, the parallel phrase \"all the days of my life\" suggests this more limited meaning.",
+   "verificado": true
+  },
+  {
+   "id": "a56",
+   "onde": "Divergências › Leitura B",
+   "tipo": "parafrase",
+   "fonte": "f8",
+   "afirmacao": "A Igreja fala a Cristo; a mesa é alimento sólido de quem deixou o leite.",
+   "trecho_fonte": "The Church speaks to Christ: \"The Lord feeds me, and I shall lack nothing\" [...] You have prepared a table in my sight, that I should no more be fed as a babe with milk, but being older should take meat",
+   "verificado": true
+  },
+  {
+   "id": "a57",
+   "onde": "Texto › mov. 2 › Aprofundar",
+   "tipo": "parafrase",
+   "fonte": "f8",
+   "afirmacao": "O vale é esta vida, que é sombra da morte.",
+   "trecho_fonte": "Yea, though I walk in the midst of this life, which is the shadow of death.",
+   "verificado": true
+  },
+  {
+   "id": "a58",
+   "onde": "Autores › eras; Fontes",
+   "tipo": "parafrase",
+   "fonte": "f9",
+   "afirmacao": "Calvino 1509–1564; Spurgeon 1834–1892, batista, pastor em Londres; Agostinho 354–430.",
+   "trecho_fonte": "born July 10, 1509; died May 27, 1564 [...] June 19, 1834 – January 31, 1892; became a Baptist in 1850 [...] Metropolitan Tabernacle [...] AD 354 – AD 430",
+   "verificado": true,
+   "observacao": "Dados lidos nas três fichas de autor da CCEL."
+  },
+  {
+   "id": "a59",
+   "onde": "Texto › mov. 4 › Aprofundar",
+   "tipo": "parafrase",
+   "fonte": "f1",
+   "afirmacao": "Nota de tradução da BLIVRE ao v. 6: 'Lit. por longura de dias'.",
+   "trecho_fonte": "e habitarei na casa do SENHOR para sempre. [Lit. por longura de dias]",
+   "verificado": true
+  },
+  {
+   "id": "a60",
+   "onde": "Contexto",
+   "tipo": "sintese",
+   "fonte": null,
+   "afirmacao": "Mudança de pessoa gramatical (ele → tu → ele) e nome divino só nos versos 1 e 6: observação feita sobre o texto da BLIVRE.",
+   "verificado": true
+  },
+  {
+   "id": "a61",
+   "onde": "Contexto › Aprofundar",
+   "tipo": "sintese",
+   "fonte": null,
+   "afirmacao": "A sequência Sl 22–23–24 é sugestiva, mas o texto não explica a ordem dos salmos.",
+   "verificado": true
+  },
+  {
+   "id": "a62",
+   "onde": "Texto › mov. 2 › Aprofundar",
+   "tipo": "sintese",
+   "fonte": null,
+   "afirmacao": "O verso cobre a morte sem se limitar a ela.",
+   "verificado": true
+  },
+  {
+   "id": "a63",
+   "onde": "Texto › mov. 4 › Aprofundar",
+   "tipo": "sintese",
+   "fonte": null,
+   "afirmacao": "'Para sempre' em sentido pleno vem do restante das Escrituras (Jo 10:28), não só desta expressão.",
+   "verificado": true
+  },
+  {
+   "id": "a64",
+   "onde": "Conexões",
+   "tipo": "sintese",
+   "fonte": null,
+   "afirmacao": "Classificação das seis conexões (mesma fórmula, alusão plausível, paralelo interpretativo), conferidas apenas na tradução.",
+   "verificado": true
+  },
+  {
+   "id": "a65",
+   "onde": "Divergências › Balanço",
+   "tipo": "sintese",
+   "fonte": null,
+   "afirmacao": "Segue-se a ordem de Calvino (cuidado concreto primeiro); as aplicações de Spurgeon são extensões legítimas; a identificação das águas com o batismo vai além do texto.",
+   "verificado": true
+  }
+ ],
+ "nao_verificado": [
+  {
+   "o_que": "Estudo de Barré e Kselman sobre 'novo êxodo' no Salmo 23, citado pela NET",
+   "motivo": "não localizado nem lido",
+   "decisao": "não citado; a ligação com o êxodo aparece só como paralelo interpretativo, a partir do texto bíblico; lacuna declarada na nota de método"
+  },
+  {
+   "o_que": "Vocabulário hebraico comum entre o Salmo 23 e Dt 2:7, Sl 27:4, Sl 78:19 e Ez 34",
+   "motivo": "conferido apenas na tradução (BLIVRE)",
+   "decisao": "conexões classificadas com cautela e a limitação dita na seção"
+  },
+  {
+   "o_que": "Septuaginta e léxicos (HALOT, BDB) para tsalmavet, ḥesed, radaf e a forma veshavti",
+   "motivo": "não consultados; dados obtidos só das notas da NET e do trecho do manual da UBS",
+   "decisao": "apresentados como informação de fonte secundária; limitação declarada"
+  },
+  {
+   "o_que": "Costumes de pastoreio (óleo nas ovelhas, 'mesa' como planalto de pastagem etc.)",
+   "motivo": "nenhuma fonte lida",
+   "decisao": "omitidos; lacuna declarada na nota de método"
+  },
+  {
+   "o_que": "Comentários modernos protegidos por direitos autorais",
+   "motivo": "não acessíveis sem compra ou login",
+   "decisao": "não citados"
+  },
+  {
+   "o_que": "Livro de Bratcher e Reyburn (UBS, 1991) além do comentário a 23:4",
+   "motivo": "só o trecho reproduzido em TIPs foi lido",
+   "decisao": "citado como fonte secundária, com a limitação escrita na lista de fontes"
+  },
+  {
+   "o_que": "Ocasião e data de composição do salmo",
+   "motivo": "o texto não informa; literatura acadêmica não pesquisada",
+   "decisao": "apresentada como desconhecida; a suposição de Calvino aparece como dele"
+  },
+  {
+   "o_que": "Lucas 15:3-7 (ovelha perdida) na Bíblia Livre",
+   "motivo": "o arquivo empacotado traz Lucas 14–24, João 16–21 e Salmos 145–150 sem texto",
+   "decisao": "passagem não citada; lacuna declarada na nota de método"
+  },
+  {
+   "o_que": "Ano de publicação do volume I de The Treasury of David",
+   "motivo": "página de rosto não consultada",
+   "decisao": "1869 dado conforme a ficha da obra na CCEL, com a ressalva na lista de fontes"
+  },
+  {
+   "o_que": "Texto latino de Calvino e de Agostinho",
+   "motivo": "não consultado",
+   "decisao": "citações traduzidas das edições inglesas, com o trecho inglês ao lado"
+  }
+ ]
+}
