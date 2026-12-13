@@ -16,6 +16,7 @@ src = pathlib.Path(sys.argv[1])
 dst = pathlib.Path(sys.argv[2])
 ORDER = "Gn Ex Lv Nm Dt Js Jz Rt 1Sm 2Sm 1Rs 2Rs 1Cr 2Cr Esd Ne Est Jo Sl Prv Ec Ct Is Jr Lm Ez Dn Os Joel Am Ob Jn Mq Na Hab Sf Ag Zc Ml Mt Mc Lc Joao At Rm 1Co 2Co Gl Ef Fp Cl 1Ts 2Ts 1Tm 2Tm Tt Flm Hb Tg 1Pd 2Pd 1Joao 2Joao 3Joao Jd Ap".split()
 books = {}
+fechadas_no_verso = []; fn_reabertas = []
 for f in src.glob('*.txt'):
     lines = f.read_text(encoding='utf-8-sig').split('\n')
     meta = {}; verses = {}; notes = {}; titles = {}; refs = {}
@@ -30,12 +31,24 @@ for f in src.glob('*.txt'):
         if m:
             close, tag, rest = m.groups()
             if tag == 'v':
+                # O original tem notas que não se fecham antes do versículo seguinte:
+                # um novo versículo fecha o que estiver aberto, sem perder o texto.
+                while stack:
+                    t, bb = stack.pop(); txt = ''.join(bb)
+                    if t == 'fn':
+                        if cur: notes.setdefault(cur, []).append(' '.join(txt.split()))
+                    elif stack: stack[-1][1].append(txt)
+                    elif cur is not None: verses[cur] += txt
+                    fechadas_no_verso.append(f'{cur}:{t}')
                 cur = rest.strip(); verses[cur] = ''
                 if pending_title:
                     ch = cur.split('.')[1]
                     titles[ch] = ' '.join(''.join(pending_title).split())
                     pending_title = []
                 continue
+            if not close and tag == 'fn' and stack and stack[-1][0] == 'fn':
+                close = '*'   # no original, uma nota fechada com \\fn em vez de \\*fn
+                fn_reabertas.append(cur)
             if close:
                 if stack and stack[-1][0] == tag:
                     t, b = stack.pop()
@@ -52,6 +65,10 @@ for f in src.glob('*.txt'):
                         # texto corrido: mantém as palavras; numa nota, o lema (\key) vem seguido de ": "
                         if stack and t == 'key' and stack[-1][0] == 'fn': stack[-1][1].append(' '.join(txt.split()) + ': ')
                         elif stack: stack[-1][1].append(txt)
+                        elif cur is not None and t == 'added' and len(txt.split()) > 7 and re.search(r'[.!?”]\s*$', verses[cur]):
+                            # acréscimo longo depois de um versículo já terminado: é a subscrição final
+                            # do livro (ex.: 1Co 16:24), não texto do versículo; vai para as notas
+                            notes.setdefault(cur, []).append('subscrição (acréscimo da tradução): ' + ' '.join(txt.split()))
                         elif cur is not None: verses[cur] += txt
                 continue
             stack.append((tag, []))
@@ -93,4 +110,5 @@ out = {'meta': {
 raw = json.dumps(out, ensure_ascii=False, separators=(',',':')).encode('utf-8')
 with open(dst, 'wb') as f, gzip.GzipFile(filename='', fileobj=f, mode='wb', mtime=0) as g:
     g.write(raw)
+print(f"Correções de marcação do original: {len(fn_reabertas)} nota(s) fechada(s) com \\fn, {len(fechadas_no_verso)} marcação(ões) aberta(s) fechada(s) no versículo seguinte")
 print(f"{dst}: {dst.stat().st_size} bytes, {len(out['livros'])} livros, {sum(len(vs) for b in out['livros'] for vs in b['caps'].values())} versículos")

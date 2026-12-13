@@ -281,8 +281,17 @@ def main() -> None:
             sys.exit(f"ERRO: {e}")
         versos = []
         for c, v in pares:
+            texto = livro["caps"][str(c)][str(v)]
+            if not texto.strip():
+                sys.exit(f"ERRO: {livro['nome']} {c}:{v} está vazio no arquivo da Bíblia; "
+                         "não cite sem conferir em outra tradução.")
+            seg = livro["caps"][str(c)].get(str(v + 1), "")
+            if re.search(r"[A-Za-zÀ-ú]$", texto) and (not seg or seg[:1].isupper() or seg[:1] == "“"):
+                print(f"ALERTA: {livro['nome']} {c}:{v} termina sem pontuação no original da {meta['sigla']} "
+                      f"(“…{texto[-30:]}”) e pode estar truncado. Confira em outra tradução antes de citar; "
+                      "se faltar texto, diga isso no estudo.", file=sys.stderr)
             versos.append({
-                "cap": c, "verso": v, "texto": livro["caps"][str(c)][str(v)],
+                "cap": c, "verso": v, "texto": texto,
                 "notas": [] if a.sem_notas else livro["notas"].get(f"{c}.{v}", []),
             })
         titulo = livro["titulos"].get(str(pares[0][0])) if pares[0][1] == 1 else None
@@ -294,12 +303,20 @@ def main() -> None:
                          ensure_ascii=False, indent=1))
         return
 
-    for p in saida:
-        varios_caps = len({x["cap"] for x in p["versos"]}) > 1
-        if a.format == "html":
+    if a.format == "html":
+        # várias referências: um só bloco, cada trecho com seu nome, crédito uma vez
+        nomes = [p["referencia"] for p in saida]
+        rotulo_bloco = ("Ler " + "; ".join(nomes)) if len(nomes) <= 3 else f"Ler as {len(nomes)} passagens citadas"
+        multi = len(saida) > 1
+        print('<details class="escritura">')
+        print(f'  <summary>{html.escape(rotulo_bloco)} <span class="sigla">{meta["sigla"]}</span></summary>')
+        if multi:
+            print('  <div class="dentro">')
+        for p in saida:
+            varios_caps = len({x["cap"] for x in p["versos"]}) > 1
             pid = _norm(p["livro"])
-            print(f'<details class="escritura">')
-            print(f'  <summary>Ler {html.escape(p["referencia"])} <span class="sigla">{meta["sigla"]}</span></summary>')
+            if multi:
+                print(f'  <p class="trecho-ref">{html.escape(p["referencia"])}</p>')
             if p["titulo_salmo"]:
                 print(f'  <p class="salmo-titulo">{html.escape(p["titulo_salmo"])}</p>')
             print('  <ol class="versos">')
@@ -309,9 +326,15 @@ def main() -> None:
                 print(f'    <li id="v-{pid}-{x["cap"]}-{x["verso"]}"><span class="num">{num}</span> '
                       f'{html.escape(x["texto"])}{nota}</li>')
             print("  </ol>")
-            print(f'  <p class="credito">{html.escape(credito(meta))}</p>')
-            print("</details>")
-        else:
+        if multi:
+            print("  </div>")
+        print(f'  <p class="credito">{html.escape(credito(meta))}</p>')
+        print("</details>")
+        return
+
+    for p in saida:
+        varios_caps = len({x["cap"] for x in p["versos"]}) > 1
+        if True:
             print(f"== {p['referencia']} ({meta['sigla']}) ==")
             if p["titulo_salmo"]:
                 print(p["titulo_salmo"])

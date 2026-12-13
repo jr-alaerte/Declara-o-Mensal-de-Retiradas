@@ -72,7 +72,7 @@ Leia `references/study-composition.md`. Modelo-base (adapte; não é fôrma):
 
 Abertura → Contexto → O que o texto ensina → O olhar dos grandes autores → Conexões bíblicas → Divergências relevantes → Aplicação → Fontes.
 
-Corte seções que não tenham conteúdo verificado. Uma seção de autores com um autor bem lido é melhor que três mal lidos. Orçamento: **1.200 a 2.600 palavras** de leitura principal; o que passar disso vai para camadas "Aprofundar".
+Corte seções que não tenham conteúdo verificado. Uma seção de autores com um autor bem lido é melhor que três mal lidos. Orçamento: **1.200 a 2.600 palavras** de leitura principal (para um versículo isolado, 800 a 1.800 costuma bastar); o que passar disso vai para camadas "Aprofundar".
 
 ### E. Produzir
 
@@ -132,4 +132,6 @@ Não cole o HTML na conversa. Não publique o estudo em serviço externo sem ped
 | Sem Python | Montar o HTML à mão a partir do template; declarar que a validação automática não rodou |
 | Sem Node/Playwright | Entregar com a inspeção visual declarada como pendente |
 | Passagem não encontrada pelo script | Conferir o nome do livro com `python scripts/bible_lookup.py --livros` |
+| `bible_lookup.py` dá ERRO de verso vazio ou ALERTA de verso truncado | Conferir em outra tradução; não citar o verso como completo; dizer no estudo |
+| Só há cópia não autorizada da obra pedida | Não abrir nem citar; dizer na entrega (`source-verification.md` §4) |
 | Documento do usuário contradiz as Escrituras ou atribui algo sem prova | Apresentar como conteúdo do documento, sinalizar a divergência; não endossar nem silenciar |

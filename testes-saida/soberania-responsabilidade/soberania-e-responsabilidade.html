@@ -148,9 +148,11 @@ svg text{font-family:var(--f-ui);fill:var(--grafite)}
 .sv-nota{fill:var(--grafite-2)}
 .sv-claro{fill:var(--papel)}
 .sv-gr{font-family:"Gentium Plus","SBL Greek","Times New Roman",serif;font-style:normal}
+.sv-hb,.hb{font-family:"SBL Hebrew","Ezra SIL","Taamey Frank CLM","Times New Roman",serif;font-style:normal;direction:rtl;unicode-bidi:isolate}
 
 /* ---- Exploração (diagramas com detalhes) ---- */
 .alvo{cursor:pointer}
+.alvo .f-nada{pointer-events:all}
 .alvo .marca-alvo{transition:transform .2s ease,opacity .2s ease;transform-box:fill-box;transform-origin:center}
 .alvo:hover .marca-alvo{transform:scale(1.08)}
 .alvo.ativo .anel{opacity:1}
@@ -186,6 +188,8 @@ ol.versos li{margin:0 0 .35rem;padding-left:2rem;position:relative;scroll-margin
 ol.versos .num{position:absolute;left:0;top:.1em;font:700 .72rem/1.9 var(--f-ui);color:var(--destaque-escuro);width:1.5rem;text-align:right}
 ol.versos li.alvo-verso,ol.versos li:target{background:#F1E3B8;box-shadow:0 0 0 .35rem #F1E3B8}
 .nota-trad{font:400 .8rem/1.4 var(--f-ui);color:var(--grafite-2)}
+.escritura .trecho-ref{font-style:italic;font-weight:700;color:var(--grafite-2);margin:.9rem 0 .2rem}
+.escritura .trecho-ref:first-child{margin-top:0}
 .salmo-titulo{font-style:italic;color:var(--grafite-2);border-bottom:0!important;padding-bottom:0!important}
 .credito{font:400 .76rem/1.5 var(--f-ui)!important;color:var(--grafite-2)}
 
@@ -244,13 +248,15 @@ a.ref:hover,a.ref[aria-expanded="true"]{background:var(--petroleo);color:var(--p
 .legenda li{display:flex;align-items:center;gap:.5rem}
 .legenda svg{width:2.2rem;height:.8rem;flex:none}
 .con-tipo{font:700 .68rem/1 var(--f-ui);}
-.con-citacao{color:var(--terracota-escura)}.con-alusao{color:var(--petroleo)}.con-paralelo{color:var(--dourado-escuro)}
+.con-formula{color:var(--grafite)}.con-citacao{color:var(--terracota-escura)}.con-alusao{color:var(--petroleo)}.con-paralelo{color:var(--dourado-escuro)}
 
 /* ---- Divergências ---- */
 .leituras{display:grid;gap:1rem;margin:1.4rem 0}
 @media (min-width:44rem){.leituras{grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}}
-.leitura{background:var(--papel);border:1px solid var(--linha);border-top:4px solid var(--petroleo);border-radius:var(--raio);padding:1.1rem 1.2rem}
-.leitura:nth-child(2){border-top-color:var(--terracota)}.leitura:nth-child(3){border-top-color:var(--dourado)}
+/* sem cor por posição: as cores têm significado estável no estudo, e "leitura B" não é "ira" nem "promessa" */
+.leitura{background:var(--papel);border:1px solid var(--linha);border-top:4px solid var(--grafite);border-radius:var(--raio);padding:1.1rem 1.2rem}
+/* três ou mais leituras: uma por linha, para não deixar um cartão sozinho na grade */
+@media (min-width:44rem){.leituras:has(>.leitura:nth-child(3)){grid-template-columns:1fr}}
 .leitura h4{font-size:1.18rem;margin:0 0 .3rem}
 .leitura .quem{font:600 .8rem/1.4 var(--f-ui);color:var(--grafite-2);margin:0 0 .7rem}
 .leitura p,.leitura li{font-size:1rem;line-height:1.55}
@@ -655,7 +661,7 @@ html.js .hero .marco{animation:atlas-marco .6s ease both;animation-delay:calc(.3
         <article class="explora-item" id="t-jose" data-rotulo="1. José vendido">
           <p class="rotulo-item">Gênesis 50:20</p>
           <h4>Um fato, duas intenções</h4>
-          <p><strong>Pessoas:</strong> os irmãos “pensaram mal” e venderam José (Gn 37:28). <strong>Deus:</strong> “o encaminhou para o bem”, para “manter em vida muito povo”. <strong>Quem responde:</strong> os irmãos, que pedem perdão pela “maldade” e pelo “pecado” (50:17).</p>
+          <p><strong>Pessoas:</strong> “Vós pensastes mal sobre mim”; os irmãos venderam José (Gn 37:28). <strong>Deus:</strong> “o encaminhou para o bem”, para “manter em vida muito povo”. <strong>Quem responde:</strong> os irmãos, que pedem perdão pela “maldade” e pelo “pecado” (50:17).</p>
         </article>
         <article class="explora-item" id="t-assiria" data-rotulo="2. A Assíria invade">
           <p class="rotulo-item">Isaías 10:5-15</p>
@@ -1010,12 +1016,12 @@ html.js .hero .marco{animation:atlas-marco .6s ease both;animation-delay:calc(.3
   <div class="corpo">
     <ol class="fontes essencial">
       <li id="f1" data-classe="biblia"><span class="fonte-classe">Texto bíblico</span><cite>Bíblia Livre</cite> (BLIVRE). Copyright © Diego Santos, Mario Sérgio e Marco Teles. Licença Creative Commons Atribuição 3.0 Brasil. <a href="https://github.com/blivre/BibliaLivre">Repositório do projeto</a> (versão de 12 jan. 2025); <a href="http://creativecommons.org/licenses/by/3.0/br/">licença</a>.<span class="fonte-uso">Usada para: todo o texto bíblico citado. Lucas 22:22, que costuma entrar neste assunto, não pôde ser conferido na cópia usada e por isso não é citado.</span></li>
-      <li id="f2" data-classe="primaria"><span class="fonte-classe">Fonte primária</span><cite>Confissão de Fé de Westminster</cite> (1643–46), texto em português com referências bíblicas, publicado pela <a href="https://ipcambe.ipb.org.br/boletim/confissao-de-fe-de-westminster">Igreja Presbiteriana de Cambé (IPB)</a>; conferido com a edição da <a href="https://www.ipmanancial.org.br/biblioteca/confissao-de-westminster/capitulo-3-dos-eternos-decretos-de-deus/">Biblioteca Manancial</a>, que reproduz o PDF da IPB e declara não trazer tradutor nem ano de edição. Capítulos III.1 e 8, V.1-4, IX.1 e X.1.<span class="fonte-uso">Usada para: a formulação de decreto, providência, causas secundárias e livre-arbítrio; as datas 1643–46 vêm do título da edição da IPB. As duas edições diferem em detalhes de redação; as citações seguem a primeira. Consultada em 13 dez. 2026.</span></li>
+      <li id="f2" data-classe="primaria"><span class="fonte-classe">Fonte primária</span><cite>Confissão de Fé de Westminster</cite> (1643–46), texto em português com referências bíblicas, publicado pela <a href="https://ipcambe.ipb.org.br/boletim/confissao-de-fe-de-westminster">Igreja Presbiteriana de Cambé (IPB)</a>; conferido com a edição da <a href="https://www.ipmanancial.org.br/biblioteca/confissao-de-westminster/capitulo-3-dos-eternos-decretos-de-deus/">Biblioteca Manancial</a>, que reproduz o PDF da IPB. Capítulos III.1 e 8, V.2-3, IX.1 e X.1.<span class="fonte-uso">Usada para: a formulação de decreto, providência, causas secundárias e livre-arbítrio; as datas 1643–46 vêm do título da edição da IPB. As duas edições diferem em detalhes de redação; as citações seguem a primeira. Consultada em 13 dez. 2026.</span></li>
       <li id="f3" data-classe="primaria"><span class="fonte-classe">Fonte primária</span>Calvino, João. <cite>Institutes of the Christian Religion</cite>. Tradução de Henry Beveridge (publicada em 1845, segundo a CCEL). Livro II, cap. 4, seções 1-2. <a href="https://www.ccel.org/ccel/calvin/institutes.iv.v.html">CCEL</a>.<span class="fonte-uso">Usada para: o exemplo de Jó e a distinção entre o fim e o modo de agir de Deus, de Satanás e dos homens. Consultada em 13 dez. 2026.</span></li>
       <li id="f4" data-classe="primaria"><span class="fonte-classe">Fonte primária</span>Calvino, João. <cite>Commentary on Genesis</cite>, volume 2. Tradução do latim por John King; ano da edição não confirmado. Comentário a Gênesis 50:20. <a href="https://ccel.org/ccel/calvin/calcom02/calcom02.xxviii.i.html">CCEL</a>.<span class="fonte-uso">Usada para: a leitura de Gênesis 50:20, a citação sobre a venda de José e o texto latino e inglês do verso. Consultada em 13 dez. 2026.</span></li>
       <li id="f5" data-classe="primaria"><span class="fonte-classe">Fonte primária</span>Spurgeon, C. H. “Sovereign Grace and Man’s Responsibility”. Sermão nº 207, pregado em 1º ago. 1858 no Music Hall, Royal Surrey Gardens. <a href="https://www.spurgeon.org/resource-library/sermons/sovereign-grace-and-mans-responsibility/">The Spurgeon Center</a>.<span class="fonte-uso">Usada para: a imagem das duas linhas, a crítica aos “ultracalvinistas” e a frase sobre reconciliar as duas verdades. Consultada em 13 dez. 2026.</span></li>
       <li id="f6" data-classe="primaria"><span class="fonte-classe">Fonte primária</span>Carson, D. A. “On Being Prepared for Suffering and Evil (Part 2)”. Transcrição de palestra, 27 jun. 2005, seção 4. <a href="https://www.thegospelcoalition.org/sermon/on-being-prepared-for-suffering-and-evil-part-2">The Gospel Coalition</a>.<span class="fonte-uso">Usada para: as duas proposições, a definição de compatibilismo e a leitura de Gênesis 50 e Atos 4. Os livros do autor não foram consultados. Consultada em 13 dez. 2026.</span></li>
-      <li id="f7" data-classe="primaria"><span class="fonte-classe">Fonte primária</span>“The Five Arminian Articles. A.D. 1610”. Em: Schaff, Philip. <cite>The Creeds of Christendom</cite>, v. III. Texto holandês, latino e inglês; a tradução inglesa é do próprio Schaff. Artigos I, III e IV. <a href="https://ccel.org/ccel/schaff/creeds3/creeds3.iv.xv.html">CCEL</a>.<span class="fonte-uso">Usada para: a posição dos remonstrantes sobre graça e predestinação. Consultada em 13 dez. 2026.</span></li>
+      <li id="f7" data-classe="primaria"><span class="fonte-classe">Fonte primária</span>“The Five Arminian Articles. A.D. 1610”. Em: Schaff, Philip. <cite>The Creeds of Christendom</cite>, v. III. Texto holandês, latino e inglês; a tradução inglesa foi feita para essa edição. Artigos I, III e IV. <a href="https://ccel.org/ccel/schaff/creeds3/creeds3.iv.xv.html">CCEL</a>.<span class="fonte-uso">Usada para: a posição dos remonstrantes sobre graça e predestinação. Consultada em 13 dez. 2026.</span></li>
       <li id="f8" data-classe="primaria"><span class="fonte-classe">Fonte primária</span><cite>The Canons of Dort</cite> (Sínodo de Dordrecht, 1618–19). Versão inglesa aprovada pelo Sínodo de 2011 da Christian Reformed Church. Artigos I.5-6; II.5-6; III/IV.8-10, 12-13 e 16. <a href="https://www.crcna.org/welcome/beliefs/confessions/canons-dort">crcna.org</a>.<span class="fonte-uso">Usada para: a posição reformada sobre incredulidade, eleição, chamado e o modo como a graça age na vontade. Não foi consultada edição em português. Consultada em 13 dez. 2026.</span></li>
       <li id="f9" data-classe="primaria"><span class="fonte-classe">Fonte primária</span>Wesley, John. “On Working Out Our Own Salvation”. Sermão 85, sobre Filipenses 2:12-13; texto da edição de 1872. <a href="https://www.ccel.org/w/wesley/sermons/sermons-html/serm-085.html">CCEL</a>.<span class="fonte-uso">Usada para: a graça preveniente e a ligação “Deus opera, portanto operem”. Consultada em 13 dez. 2026.</span></li>
       <li id="f10" data-classe="primaria"><span class="fonte-classe">Fonte primária</span>Piper, John. “A Response to J. I. Packer on the So-Called Antinomy Between the Sovereignty of God and Human Responsibility”. 1º mar. 1976. <a href="https://www.desiringgod.org/articles/a-response-to-j-i-packer-on-the-so-called-antinomy-between-the-sovereignty-of-god-and-human-responsibility">Desiring God</a>.<span class="fonte-uso">Usada para: a posição do próprio Piper e, como fonte secundária, para o que Packer afirma (fonte 11). O livro de Jonathan Edwards que Piper resume não foi consultado. Consultada em 13 dez. 2026.</span></li>
@@ -1137,7 +1143,7 @@ html.js .hero .marco{animation:atlas-marco .6s ease both;animation-delay:calc(.3
       fecharPop();fecharTermos();
       pop=d.createElement('div');pop.className='ref-pop';pop.setAttribute('role','dialog');pop.setAttribute('aria-label','Fonte');
       pop.innerHTML='<button class="fechar" type="button" aria-label="Fechar">×</button><div>'+alvo.innerHTML+'</div>'+
-        '<p style="margin:.7rem 0 0"><a href="#'+alvo.id+'" class="ir-fonte">Ver na lista de fontes ↓</a></p>';
+        '<p style="margin:.7rem 0 0"><a href="#'+alvo.id+'" class="ir-fonte">Ver na lista de fontes</a></p>';
       d.body.appendChild(pop);dono=a;a.setAttribute('aria-expanded','true');
       var r=a.getBoundingClientRect(),w=pop.offsetWidth,x=Math.max(12,Math.min(r.left+window.scrollX-20,window.scrollX+h.clientWidth-w-12));
       pop.style.left=x+'px';pop.style.top=(r.bottom+window.scrollY+8)+'px';

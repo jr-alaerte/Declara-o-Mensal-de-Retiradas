@@ -15,7 +15,7 @@ Teste de cada seção: quem ler só o título, o resumo (`.gist`) e a figura sai
 | Abertura | Título, tese em uma frase, imagem do percurso, síntese, texto bíblico recolhido | 80–150 palavras |
 | Contexto | O que o leitor precisa saber para não ler errado | 100–250 |
 | O que o texto ensina | Movimentos do texto, cada um com ideia, figura e explicação | 500–1.200 |
-| O olhar dos grandes autores | 1 a 3 autores verificados; o que cada um acrescenta | 200–450 |
+| O olhar dos grandes autores | 1 a 3 autores verificados; o que cada um acrescenta. Confissões e catecismos citados não contam nesse limite, nem as vozes das divergências | 200–450 |
 | Conexões bíblicas | Ligações classificadas por tipo | 100–250 |
 | Divergências relevantes | Leituras em disputa, com balanço | 150–350 |
 | Aplicação | O que muda na vida; perguntas | 120–250 |

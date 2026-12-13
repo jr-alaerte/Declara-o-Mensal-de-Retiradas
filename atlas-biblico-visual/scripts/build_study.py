@@ -2,7 +2,7 @@
 """Monta um estudo autocontido: injeta um fragmento de conteúdo no template.
 
 Por que existe: o CSS e o JavaScript do Atlas ficam no template. Escrever só o
-conteúdo (seções, textos e SVGs) evita reescrever ~30 KB de código a cada estudo
+conteúdo (seções, textos e SVGs) evita reescrever o CSS e o JS do template (dezenas de KB) a cada estudo
 e garante que todos os estudos compartilhem o mesmo sistema visual testado.
 
 Uso:
@@ -73,7 +73,7 @@ def main() -> None:
                           f"--destaque:{c1}; --destaque-escuro:{c2};")
 
     Path(a.saida).write_text(out, encoding="utf-8")
-    print(f"OK: {a.saida} ({len(out.encode('utf-8'))/1024:.0f} KB). Agora rode: python scripts/validate_study.py {a.saida}")
+    print(f"OK: {a.saida} ({len(out.encode('utf-8'))/1024:.0f} KB). Agora rode: python scripts/validate_study.py {a.saida} --evidencias <registro>.json")
 
 
 if __name__ == "__main__":

@@ -112,7 +112,7 @@ Dentro de `.corpo`, marque com `class="essencial"` o que deve continuar visível
 </div>
 ```
 
-O script cria os botões a partir de `data-rotulo`. Sem JavaScript, todos os itens aparecem em sequência. O `<rect class="f-nada">` transparente amplia a área de toque.
+O script cria os botões a partir de `data-rotulo`. Sem JavaScript, todos os itens aparecem em sequência. O `<rect class="f-nada">` transparente amplia a área de toque: o template dá `pointer-events:all` a todo `.f-nada` dentro de `.alvo`, então o retângulo responde ao toque mesmo sem preenchimento. Cubra com ele a cena inteira de cada parte; o `check_render` toca o centro da caixa do alvo. O anel que marca o alvo ativo é um elemento `class="anel"` dentro do `.alvo` (aparece quando o alvo está ativo).
 
 **Camada expansível**: `<details><summary>Aprofundar: assunto</summary><div class="dentro">…</div></details>`.
 
@@ -138,7 +138,7 @@ O script cria os botões a partir de `data-rotulo`. Sem JavaScript, todos os ite
 
 Etiquetas: `tipo-literal` ("citação literal"), `tipo-parafrase` ("paráfrase"), `tipo-secundaria` ("via fonte secundária"), `tipo-sintese` ("síntese do estudo"), `tipo-fornecido` ("material fornecido") e `tipo-pesquisa` ("pesquisa do estudo": o que o estudo conferiu e acrescentou a um material fornecido). Camadas de aprofundamento usam `<details class="aprofundar">` com `<summary>Aprofundar: assunto</summary>` e o conteúdo em `<div class="dentro">`.
 
-**Conexões**: use um diagrama explorável e, em cada item, `<p class="rotulo-item con-citacao|con-alusao|con-paralelo">Tipo, com qual verso</p>`. Legenda de linhas: `<ul class="legenda">` com pequenos SVG `aria-hidden`.
+**Conexões**: use um diagrama explorável e, em cada item, `<p class="rotulo-item con-citacao|con-alusao|con-paralelo">Tipo, com qual verso</p>`. Os quatro graus de `theological-research.md` §5 têm classe própria: `con-citacao` (citação explícita), `con-formula` (mesma palavra ou fórmula), `con-alusao` (alusão plausível), `con-paralelo` (paralelo interpretativo). Legenda de linhas: `<ul class="legenda">` com pequenos SVG `aria-hidden`; diferencie as rotas pelo estilo do traço (contínuo, tracejado, pontilhado), não só pela cor.
 
 **Divergências**
 
@@ -149,6 +149,8 @@ Etiquetas: `tipo-literal` ("citação literal"), `tipo-parafrase` ("paráfrase")
 </div>
 <p class="balanco essencial"><b>Balanço</b>Texto. <span class="tipo tipo-sintese">síntese do estudo</span></p>
 ```
+
+As leituras não têm cor por posição: todas usam a barra grafite, porque as cores do estudo têm significado estável. Com três ou mais leituras, o template as empilha uma por linha.
 
 **Aplicação**: parágrafos curtos e `<ol class="perguntas"><li>…</li></ol>`.
 
@@ -162,9 +164,19 @@ Etiquetas: `tipo-literal` ("citação literal"), `tipo-parafrase` ("paráfrase")
 <details class="metodo"><summary>Como este estudo foi verificado</summary><div class="dentro">...</div></details>
 ```
 
-`data-classe`: `biblia`, `primaria`, `secundaria`, `academica`, `fornecida`, `dados`. Fonte sem link: acrescente `data-sem-link`.
+`data-classe`, pelo papel da fonte no estudo:
 
-**Outros**: `<p class="aviso">` para limitações que o leitor precisa ver; `<table>` simples (`class="n"` em células numéricas); `<span class="gr" lang="grc">` para grego, `lang="he" dir="rtl"` para hebraico.
+- `biblia`: a tradução usada no bloco bíblico.
+- `primaria`: a obra do autor lida diretamente (comentário, sermão, confissão, catecismo).
+- `secundaria`: quem relata ou explica outro autor; notas de tradutores e manuais de tradução, quando usadas pelo que dizem sobre o texto.
+- `academica`: artigo ou monografia com aparato crítico, lido diretamente.
+- `fornecida`: o documento do usuário.
+- `dados`: texto original, léxico, contagem, ficha de catálogo ou de editora, datas de vida conferidas.
+- `nao-consultada`: obra citada por uma fonte secundária e não lida; fica na lista para o leitor localizá-la, e o validador não exige registro dela.
+
+Acesso parcial (amostra da editora, busca interna de livro): diga no `.fonte-classe` ou no `.fonte-uso` ("trechos exibidos com permissão da editora, sem paginação"). Fonte sem link: acrescente `data-sem-link`.
+
+**Outros**: `<p class="aviso">` para limitações que o leitor precisa ver; `<table>` simples (`class="n"` em células numéricas); `<span class="gr" lang="grc">` para grego; `<span class="hb" lang="he" dir="rtl">` para hebraico (no SVG, `class="sv-hb"`). O hebraico usa a fonte do sistema do leitor: mostre poucas palavras, sempre com transliteração ao lado. Em figura, `.revela` é legado e não anima mais nada; pode ser omitida. Título de salmo no bloco bíblico: `.salmo-titulo` (o `bible_lookup.py` gera); nome de cada trecho num bloco com várias passagens: `.trecho-ref`.
 
 ## 4. Ilustrações SVG: método
 
@@ -179,9 +191,9 @@ Imagem de abertura: resume o percurso do estudo inteiro e traz marcos numerados 
 
 ## 5. Ilustrações SVG: regras técnicas
 
-- `viewBox` sempre; sem `width`/`height` fixos. Larguras usuais: **720** para diagramas, **960** para a abertura, **480** para gráficos pequenos. Proporção entre 2:1 e 5:3.
+- `viewBox` sempre; sem `width`/`height` fixos. Larguras usuais: **720** para diagramas, **960** para a abertura, **480** para gráficos pequenos. Proporção entre 12:5 (720×300) e 3:2; o exemplo usa 960×440, 720×300 e 480×252.
 - **Acessibilidade**: `role="img"`, `<title id>` e `<desc id>` ligados por `aria-labelledby`. A `<desc>` descreve a cena para quem não a vê. Os `id` precisam ser únicos no documento inteiro (use sufixos como `-tit` e `-desc`).
-- **Tamanho de letra**: no celular o SVG encolhe para cerca de 340 px. O tamanho efetivo é `font-size × 340 ÷ largura do viewBox` e precisa ficar **acima de 9 px**. Na prática: `font-size ≥ largura do viewBox ÷ 33` — **22** em 720, **30** em 960, **15** em 480.
+- **Tamanho de letra**: no celular o SVG encolhe para cerca de 340 px. O tamanho efetivo é `font-size × 340 ÷ largura do viewBox` e precisa ficar **acima de 9 px**. Na prática: `font-size ≥ largura do viewBox ÷ 33` — **22** em 720, **30** em 960, **15** em 480. O validador (A08) usa exatamente esse limite; o `check_render` mede o tamanho efetivo no celular (9 px). Alvos de toque: pelo menos 24 px efetivos no celular, ou seja, raio ≥ largura do viewBox ÷ 28 num alvo circular (≈ 34 em 960, 26 em 720), ou um `rect.f-nada` que cubra a cena.
 - Defina `font-size` no próprio elemento `<text>` (ou no `<g>`). As classes `sv-*` não fixam tamanho.
 - **Cores por classe**, para herdar a paleta: preenchimento `f-papel f-marfim f-areia f-areia2 f-linha f-terracota f-terracota-e f-dourado f-dourado-e f-petroleo f-petroleo-e f-petroleo-c f-grafite f-grafite2 f-grafite3 f-nada`; traço `l-grafite l-grafite2 l-linha l-terracota l-petroleo l-dourado l-papel l-areia2`; estilo `tracejado pontilhado`; texto `sv-claro` (claro sobre escuro), `sv-rot` (rótulo), `sv-cx` (rótulo de região, em itálico), `sv-tit`, `sv-nota`, `sv-gr`.
 - Texto claro só sobre preenchimento escuro (grafite, petróleo, terracota). Não use dourado como cor de texto.

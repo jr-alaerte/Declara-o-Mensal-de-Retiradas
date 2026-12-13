@@ -143,9 +143,11 @@ svg text{font-family:var(--f-ui);fill:var(--grafite)}
 .sv-nota{fill:var(--grafite-2)}
 .sv-claro{fill:var(--papel)}
 .sv-gr{font-family:"Gentium Plus","SBL Greek","Times New Roman",serif;font-style:normal}
+.sv-hb,.hb{font-family:"SBL Hebrew","Ezra SIL","Taamey Frank CLM","Times New Roman",serif;font-style:normal;direction:rtl;unicode-bidi:isolate}
 
 /* ---- Exploração (diagramas com detalhes) ---- */
 .alvo{cursor:pointer}
+.alvo .f-nada{pointer-events:all}
 .alvo .marca-alvo{transition:transform .2s ease,opacity .2s ease;transform-box:fill-box;transform-origin:center}
 .alvo:hover .marca-alvo{transform:scale(1.08)}
 .alvo.ativo .anel{opacity:1}
@@ -181,6 +183,8 @@ ol.versos li{margin:0 0 .35rem;padding-left:2rem;position:relative;scroll-margin
 ol.versos .num{position:absolute;left:0;top:.1em;font:700 .72rem/1.9 var(--f-ui);color:var(--destaque-escuro);width:1.5rem;text-align:right}
 ol.versos li.alvo-verso,ol.versos li:target{background:#F1E3B8;box-shadow:0 0 0 .35rem #F1E3B8}
 .nota-trad{font:400 .8rem/1.4 var(--f-ui);color:var(--grafite-2)}
+.escritura .trecho-ref{font-style:italic;font-weight:700;color:var(--grafite-2);margin:.9rem 0 .2rem}
+.escritura .trecho-ref:first-child{margin-top:0}
 .salmo-titulo{font-style:italic;color:var(--grafite-2);border-bottom:0!important;padding-bottom:0!important}
 .credito{font:400 .76rem/1.5 var(--f-ui)!important;color:var(--grafite-2)}
 
@@ -239,13 +243,15 @@ a.ref:hover,a.ref[aria-expanded="true"]{background:var(--petroleo);color:var(--p
 .legenda li{display:flex;align-items:center;gap:.5rem}
 .legenda svg{width:2.2rem;height:.8rem;flex:none}
 .con-tipo{font:700 .68rem/1 var(--f-ui);}
-.con-citacao{color:var(--terracota-escura)}.con-alusao{color:var(--petroleo)}.con-paralelo{color:var(--dourado-escuro)}
+.con-formula{color:var(--grafite)}.con-citacao{color:var(--terracota-escura)}.con-alusao{color:var(--petroleo)}.con-paralelo{color:var(--dourado-escuro)}
 
 /* ---- Divergências ---- */
 .leituras{display:grid;gap:1rem;margin:1.4rem 0}
 @media (min-width:44rem){.leituras{grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}}
-.leitura{background:var(--papel);border:1px solid var(--linha);border-top:4px solid var(--petroleo);border-radius:var(--raio);padding:1.1rem 1.2rem}
-.leitura:nth-child(2){border-top-color:var(--terracota)}.leitura:nth-child(3){border-top-color:var(--dourado)}
+/* sem cor por posição: as cores têm significado estável no estudo, e "leitura B" não é "ira" nem "promessa" */
+.leitura{background:var(--papel);border:1px solid var(--linha);border-top:4px solid var(--grafite);border-radius:var(--raio);padding:1.1rem 1.2rem}
+/* três ou mais leituras: uma por linha, para não deixar um cartão sozinho na grade */
+@media (min-width:44rem){.leituras:has(>.leitura:nth-child(3)){grid-template-columns:1fr}}
 .leitura h4{font-size:1.18rem;margin:0 0 .3rem}
 .leitura .quem{font:600 .8rem/1.4 var(--f-ui);color:var(--grafite-2);margin:0 0 .7rem}
 .leitura p,.leitura li{font-size:1rem;line-height:1.55}

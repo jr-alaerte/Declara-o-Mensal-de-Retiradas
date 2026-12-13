@@ -148,9 +148,11 @@ svg text{font-family:var(--f-ui);fill:var(--grafite)}
 .sv-nota{fill:var(--grafite-2)}
 .sv-claro{fill:var(--papel)}
 .sv-gr{font-family:"Gentium Plus","SBL Greek","Times New Roman",serif;font-style:normal}
+.sv-hb,.hb{font-family:"SBL Hebrew","Ezra SIL","Taamey Frank CLM","Times New Roman",serif;font-style:normal;direction:rtl;unicode-bidi:isolate}
 
 /* ---- Exploração (diagramas com detalhes) ---- */
 .alvo{cursor:pointer}
+.alvo .f-nada{pointer-events:all}
 .alvo .marca-alvo{transition:transform .2s ease,opacity .2s ease;transform-box:fill-box;transform-origin:center}
 .alvo:hover .marca-alvo{transform:scale(1.08)}
 .alvo.ativo .anel{opacity:1}
@@ -186,6 +188,8 @@ ol.versos li{margin:0 0 .35rem;padding-left:2rem;position:relative;scroll-margin
 ol.versos .num{position:absolute;left:0;top:.1em;font:700 .72rem/1.9 var(--f-ui);color:var(--destaque-escuro);width:1.5rem;text-align:right}
 ol.versos li.alvo-verso,ol.versos li:target{background:#F1E3B8;box-shadow:0 0 0 .35rem #F1E3B8}
 .nota-trad{font:400 .8rem/1.4 var(--f-ui);color:var(--grafite-2)}
+.escritura .trecho-ref{font-style:italic;font-weight:700;color:var(--grafite-2);margin:.9rem 0 .2rem}
+.escritura .trecho-ref:first-child{margin-top:0}
 .salmo-titulo{font-style:italic;color:var(--grafite-2);border-bottom:0!important;padding-bottom:0!important}
 .credito{font:400 .76rem/1.5 var(--f-ui)!important;color:var(--grafite-2)}
 
@@ -233,7 +237,7 @@ a.ref{font:700 .68rem/1 var(--f-ui);text-decoration:none;display:inline-grid;pla
   border-radius:999px;border:1px solid var(--petroleo);color:var(--petroleo);vertical-align:.3em;margin:0 .12em}
 a.ref:hover,a.ref[aria-expanded="true"]{background:var(--petroleo);color:var(--papel)}
 .ref-pop{position:absolute;z-index:50;width:min(24rem,calc(100vw - 1.5rem));background:var(--grafite);color:var(--papel);
-  padding:1rem 1.1rem;border-radius:10px;font:400 .86rem/1.5 var(--f-ui);box-shadow:0 12px 32px rgba(42,42,45,.3)}
+  padding:1rem 2.6rem 1rem 1.1rem;border-radius:10px;font:400 .86rem/1.5 var(--f-ui);box-shadow:0 12px 32px rgba(42,42,45,.3)}
 .ref-pop a{color:#F1D9A0}
 .ref-pop .fonte-classe{background:rgba(255,255,255,.14);color:var(--papel)}
 .ref-pop .fechar{position:absolute;right:.4rem;top:.3rem;background:none;border:0;color:var(--papel);font-size:1.2rem;min-width:2.2rem;min-height:2.2rem}
@@ -244,13 +248,15 @@ a.ref:hover,a.ref[aria-expanded="true"]{background:var(--petroleo);color:var(--p
 .legenda li{display:flex;align-items:center;gap:.5rem}
 .legenda svg{width:2.2rem;height:.8rem;flex:none}
 .con-tipo{font:700 .68rem/1 var(--f-ui);}
-.con-citacao{color:var(--terracota-escura)}.con-alusao{color:var(--petroleo)}.con-paralelo{color:var(--dourado-escuro)}
+.con-formula{color:var(--grafite)}.con-citacao{color:var(--terracota-escura)}.con-alusao{color:var(--petroleo)}.con-paralelo{color:var(--dourado-escuro)}
 
 /* ---- Divergências ---- */
 .leituras{display:grid;gap:1rem;margin:1.4rem 0}
 @media (min-width:44rem){.leituras{grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}}
-.leitura{background:var(--papel);border:1px solid var(--linha);border-top:4px solid var(--petroleo);border-radius:var(--raio);padding:1.1rem 1.2rem}
-.leitura:nth-child(2){border-top-color:var(--terracota)}.leitura:nth-child(3){border-top-color:var(--dourado)}
+/* sem cor por posição: as cores têm significado estável no estudo, e "leitura B" não é "ira" nem "promessa" */
+.leitura{background:var(--papel);border:1px solid var(--linha);border-top:4px solid var(--grafite);border-radius:var(--raio);padding:1.1rem 1.2rem}
+/* três ou mais leituras: uma por linha, para não deixar um cartão sozinho na grade */
+@media (min-width:44rem){.leituras:has(>.leitura:nth-child(3)){grid-template-columns:1fr}}
 .leitura h4{font-size:1.18rem;margin:0 0 .3rem}
 .leitura .quem{font:600 .8rem/1.4 var(--f-ui);color:var(--grafite-2);margin:0 0 .7rem}
 .leitura p,.leitura li{font-size:1rem;line-height:1.55}
@@ -1128,7 +1134,7 @@ html.js .hero .marco{animation:atlas-marco .6s ease both;animation-delay:calc(.3
       fecharPop();fecharTermos();
       pop=d.createElement('div');pop.className='ref-pop';pop.setAttribute('role','dialog');pop.setAttribute('aria-label','Fonte');
       pop.innerHTML='<button class="fechar" type="button" aria-label="Fechar">×</button><div>'+alvo.innerHTML+'</div>'+
-        '<p style="margin:.7rem 0 0"><a href="#'+alvo.id+'" class="ir-fonte">Ver na lista de fontes ↓</a></p>';
+        '<p style="margin:.7rem 0 0"><a href="#'+alvo.id+'" class="ir-fonte">Ver na lista de fontes</a></p>';
       d.body.appendChild(pop);dono=a;a.setAttribute('aria-expanded','true');
       var r=a.getBoundingClientRect(),w=pop.offsetWidth,x=Math.max(12,Math.min(r.left+window.scrollX-20,window.scrollX+h.clientWidth-w-12));
       pop.style.left=x+'px';pop.style.top=(r.bottom+window.scrollY+8)+'px';
